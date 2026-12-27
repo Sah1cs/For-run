@@ -172,6 +172,8 @@ public final class SceneRenderer implements GLSurfaceView.Renderer {
         surfaceHeight = Math.max(1, height);
         GLES30.glViewport(0, 0, surfaceWidth, surfaceHeight);
         camera.setViewport(surfaceWidth, surfaceHeight);
+        if (mapRenderer != null) mapRenderer.setScreenSize(surfaceWidth, surfaceHeight);
+        if (charRenderer != null) charRenderer.setScreenSize(surfaceWidth, surfaceHeight);
     }
 
     @Override

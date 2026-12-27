@@ -23,6 +23,8 @@ public final class MapRenderer {
     private int uViewProj, uLightVP, uSunDir, uSunColor, uAmbient, uFogColor, uFogDensity, uCamPos;
     private int uShadowMap, uShadowTexel;
     private int duViewProj;
+    private int uScreenSize;
+    private float screenW = 1f, screenH = 1f;
 
     public int getVertexCount() {
         return vertexCount;
@@ -44,6 +46,7 @@ public final class MapRenderer {
         uCamPos = GLES30.glGetUniformLocation(program, "uCamPos");
         uShadowMap = GLES30.glGetUniformLocation(program, "uShadowMap");
         uShadowTexel = GLES30.glGetUniformLocation(program, "uShadowTexel");
+        uScreenSize = GLES30.glGetUniformLocation(program, "uScreenSize");
         duViewProj = GLES30.glGetUniformLocation(depthProgram, "uViewProj");
 
         int[] ids = new int[2];
@@ -87,6 +90,7 @@ public final class MapRenderer {
         GLES30.glBindTexture(GLES30.GL_TEXTURE_2D, shadowTex);
         GLES30.glUniform1i(uShadowMap, 0);
         GLES30.glUniform1f(uShadowTexel, ShadowMap.TEXEL);
+        GLES30.glUniform2f(uScreenSize, screenW, screenH);
         GLES30.glBindVertexArray(vao);
         GLES30.glDrawArrays(GLES30.GL_TRIANGLES, 0, vertexCount);
         GLES30.glBindVertexArray(0);
@@ -102,8 +106,13 @@ public final class MapRenderer {
         GLES30.glBindVertexArray(0);
     }
 
-    public void release() {
-        if (vbo != 0) {
+    /** Sets the screen size used for the vignette uniform. */
+    public void setScreenSize(float w, float h) {
+        screenW = w;
+        screenH = h;
+    }
+
+    public void release() {        if (vbo != 0) {
             GLES30.glDeleteBuffers(1, new int[]{vbo}, 0);
             vbo = 0;
         }

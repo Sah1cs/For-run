@@ -41,6 +41,8 @@ public final class CharacterRenderer {
     private int uSunDir, uSunColor, uAmbient, uFogColor, uFogDensity, uCamPos;
     private int uShadowMap, uShadowTexel;
     private int duViewProj, duModel, duBones;
+    private int uScreenSize;
+    private float screenW = 1f, screenH = 1f;
 
     public int getPrimitiveCount() {
         return prims.length;
@@ -86,6 +88,7 @@ public final class CharacterRenderer {
         uCamPos = GLES30.glGetUniformLocation(program, "uCamPos");
         uShadowMap = GLES30.glGetUniformLocation(program, "uShadowMap");
         uShadowTexel = GLES30.glGetUniformLocation(program, "uShadowTexel");
+        uScreenSize = GLES30.glGetUniformLocation(program, "uScreenSize");
         duViewProj = GLES30.glGetUniformLocation(depthProgram, "uViewProj");
         duModel = GLES30.glGetUniformLocation(depthProgram, "uModel");
         duBones = GLES30.glGetUniformLocation(depthProgram, "uBones");
@@ -199,6 +202,7 @@ public final class CharacterRenderer {
         GLES30.glBindTexture(GLES30.GL_TEXTURE_2D, shadowTex);
         GLES30.glUniform1i(uShadowMap, 0);
         GLES30.glUniform1f(uShadowTexel, ShadowMap.TEXEL);
+        GLES30.glUniform2f(uScreenSize, screenW, screenH);
 
         int skinCount = animator.getAsset().skins.length;
         for (GpuPrim gp : prims) {
@@ -231,6 +235,12 @@ public final class CharacterRenderer {
                     gp.intIndices ? GLES30.GL_UNSIGNED_INT : GLES30.GL_UNSIGNED_SHORT, 0);
         }
         GLES30.glBindVertexArray(0);
+    }
+
+    /** Sets the screen size used for the vignette uniform. */
+    public void setScreenSize(float w, float h) {
+        screenW = w;
+        screenH = h;
     }
 
     public void release() {

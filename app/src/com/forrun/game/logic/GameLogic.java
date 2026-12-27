@@ -111,6 +111,7 @@ public final class GameLogic {
     // input helpers
     private float lastDirX = 0f, lastDirZ = 1f;
     private float sprintNoiseTimer;
+    private float footstepNoiseTimer;
 
     // action targets / timers
     private float vaultStartX, vaultStartZ, vaultEndX, vaultEndZ, vaultExtraLift;
@@ -165,6 +166,7 @@ public final class GameLogic {
         lastDirX = (float) Math.sin(yaw);
         lastDirZ = (float) Math.cos(yaw);
         sprintNoiseTimer = 0f;
+        footstepNoiseTimer = 0f;
         shoveCooldown = 0f;
         pickupTarget = null;
         chaseToastCooldown = 0f;
@@ -322,6 +324,7 @@ public final class GameLogic {
         time += dt;
         if (shoveCooldown > 0f) shoveCooldown = Math.max(0f, shoveCooldown - dt);
         if (sprintNoiseTimer > 0f) sprintNoiseTimer = Math.max(0f, sprintNoiseTimer - dt);
+        if (footstepNoiseTimer > 0f) footstepNoiseTimer = Math.max(0f, footstepNoiseTimer - dt);
         if (chaseToastCooldown > 0f) chaseToastCooldown = Math.max(0f, chaseToastCooldown - dt);
         if (mode != MODE_DEAD && fadeAlpha > 0f) {
             fadeAlpha = Math.max(0f, fadeAlpha - dt / GameConfig.RESPAWN_FADE_OUT);
@@ -481,6 +484,23 @@ public final class GameLogic {
         if (draining && sprintNoiseTimer <= 0f) {
             emitNoise(x, z, GameConfig.NOISE_SPRINT);
             sprintNoiseTimer = GameConfig.NOISE_SPRINT_INTERVAL;
+        }
+
+        // --- footstep noise while moving (walk / run / crouch-walk); crouching is quieter
+        if (speed > 0.25f && footstepNoiseTimer <= 0f) {
+            float noiseRadius, noiseInterval;
+            if (crouch) {
+                noiseRadius = GameConfig.NOISE_CROUCH_WALK;
+                noiseInterval = GameConfig.NOISE_CROUCH_WALK_INTERVAL;
+            } else if (speed > GameConfig.RUN_SPEED) {
+                noiseRadius = GameConfig.NOISE_RUN;
+                noiseInterval = GameConfig.NOISE_RUN_INTERVAL;
+            } else {
+                noiseRadius = GameConfig.NOISE_WALK;
+                noiseInterval = GameConfig.NOISE_WALK_INTERVAL;
+            }
+            emitNoise(x, z, noiseRadius);
+            footstepNoiseTimer = noiseInterval;
         }
 
         // --- move
@@ -786,8 +806,14 @@ public final class GameLogic {
             float d = (float) Math.sqrt(d2);
             float push = minSep - d;
             float px = dx / d * push, pz = dz / d * push;
-            if (MapQuery.isFree(map, x + px, z, GameConfig.PLAYER_RADIUS)) x += px;
-            if (MapQuery.isFree(map, x, z + pz, GameConfig.PLAYER_RADIUS)) z += pz;
+            // try full separation first, then slide along a single axis if blocked by a wall
+            if (MapQuery.isFree(map, x + px, z + pz, GameConfig.PLAYER_RADIUS)) {
+                x += px; z += pz;
+            } else if (MapQuery.isFree(map, x + px, z, GameConfig.PLAYER_RADIUS)) {
+                x += px;
+            } else if (MapQuery.isFree(map, x, z + pz, GameConfig.PLAYER_RADIUS)) {
+                z += pz;
+            }
         }
     }
 
@@ -917,7 +943,10 @@ public final class GameLogic {
                 e.lastKnownX = x;
                 e.lastKnownZ = z;
             } else {
+                boolean inShadow = isInShadow();
+                float shadowFactor = inShadow ? 0.5f : 1f;
                 float rate = (crouch ? GameConfig.CROUCH_DETECT_RATE : 1f)
+                        * shadowFactor
                         * (0.55f + 0.9f * (1f - distP / visRange));
                 e.awareness = Math.min(1f, e.awareness + rate * dt);
                 e.lastKnownX = x;
@@ -1171,6 +1200,14 @@ public final class GameLogic {
         return !MapQuery.segmentBlocked(map, e.x, GameConfig.ENEMY_EYE_HEIGHT, e.z, x, eyeY, z);
     }
 
+    /** True when the player stands in shadow (a collider blocks the line to the sun). */
+    private boolean isInShadow() {
+        float rx = -map.sunDir[0], ry = -map.sunDir[1], rz = -map.sunDir[2];
+        float len = 25f;
+        float eyeY = crouch ? GameConfig.CROUCH_EYE_HEIGHT : GameConfig.EYE_HEIGHT;
+        return MapQuery.segmentBlocked(map, x, eyeY, z, x + rx * len, eyeY + ry * len, z + rz * len);
+    }
+
     private void separateEnemyFromPlayer(Enemy e) {
         float dx = e.x - x, dz = e.z - z;
         float d2 = dx * dx + dz * dz;
@@ -1184,8 +1221,9 @@ public final class GameLogic {
         float limZ = map.depth * 0.5f - GameConfig.ENEMY_RADIUS;
         float nx = clamp(e.x + px, -limX, limX);
         float nz = clamp(e.z + pz, -limZ, limZ);
-        if (!MapQuery.collides(map, nx, e.z, GameConfig.ENEMY_RADIUS)) e.x = nx;
-        if (!MapQuery.collides(map, e.x, nz, GameConfig.ENEMY_RADIUS)) e.z = nz;
+        if (!MapQuery.collides(map, nx, nz, GameConfig.ENEMY_RADIUS)) { e.x = nx; e.z = nz; }
+        else if (!MapQuery.collides(map, nx, e.z, GameConfig.ENEMY_RADIUS)) e.x = nx;
+        else if (!MapQuery.collides(map, e.x, nz, GameConfig.ENEMY_RADIUS)) e.z = nz;
     }
 
     // ------------------------------------------------------------------ path following

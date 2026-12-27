@@ -93,6 +93,7 @@ final class Shaders {
             "uniform vec3 uFogColor;\n" +
             "uniform float uFogDensity;\n" +
             "uniform vec3 uCamPos;\n" +
+            "uniform vec2 uScreenSize;\n" +
             "uniform highp sampler2D uShadowMap;\n" +
             "uniform float uShadowTexel;\n" +
             "in vec3 vNormal;\n" +
@@ -170,6 +171,12 @@ final class Shaders {
             "    float sunAmt = pow(max(dot(vdir, L), 0.0), 6.0);\n" +
             "    vec3 fogCol = uFogColor + uSunColor * (sunAmt * 0.22);\n" +
             "    col = mix(col, fogCol, fog);\n" +
+            "\n" +
+            "    // vignette: darken corners for a cinematic look\n" +
+            "    vec2 uv = gl_FragCoord.xy / uScreenSize;\n" +
+            "    float d = distance(uv, vec2(0.5));\n" +
+            "    float vignette = 1.0 - 0.35f * smoothstep(0.55, 0.95, d * 1.4);\n" +
+            "    col *= vignette;\n" +
             "\n" +
             "    col *= 1.10;\n" +
             "    col = acesFilm(col);\n" +

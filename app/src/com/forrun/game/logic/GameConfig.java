@@ -99,9 +99,17 @@ public final class GameConfig {
     // ---- noise radii
     public static final float NOISE_SPRINT = 10f;
     public static final float NOISE_SPRINT_INTERVAL = 0.45f;
+    public static final float NOISE_RUN = 6f;
+    public static final float NOISE_RUN_INTERVAL = 0.70f;
+    public static final float NOISE_WALK = 3f;
+    public static final float NOISE_WALK_INTERVAL = 1.10f;
+    public static final float NOISE_CROUCH_WALK = 1.5f;
+    public static final float NOISE_CROUCH_WALK_INTERVAL = 1.60f;
     public static final float NOISE_SHOVE = 10f;
     public static final float NOISE_VAULT = VAULT_NOISE_RADIUS;
     public static final float NOISE_HEARD_AWARENESS = 0.30f;
+    /** Crouching halves the noise radius of footsteps. */
+    public static final float NOISE_CROUCH_FACTOR = 0.5f;
 
     // ---- respawn
     public static final float DEATH_FADE_TIME = 1.0f;
