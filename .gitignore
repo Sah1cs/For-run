@@ -1,0 +1,19 @@
+# build artifacts
+/build/
+/app/gen/
+/app/classes/
+/app/dex/
+/app/assets/
+/dist/
+*.class
+*.dex
+*.pyc
+__pycache__/
+
+# local tools / secrets
+/keystore/
+/assets/character_token*
+
+# previews tmp
+*.tmp
+*.blend1

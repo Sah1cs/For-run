@@ -1,0 +1,3671 @@
+{
+  "name": "Quarantine District",
+  "version": 1,
+  "width": 70.0,
+  "depth": 70.0,
+  "height": 12.0,
+  "spawn": {
+    "x": -29.0,
+    "z": 29.0,
+    "yaw": 2.356194
+  },
+  "groundColor": [
+    41,
+    43,
+    40
+  ],
+  "skyColor": [
+    27,
+    36,
+    48
+  ],
+  "fogColor": [
+    38,
+    44,
+    51
+  ],
+  "fogDensity": 0.011,
+  "sunDir": [
+    -0.45,
+    0.8,
+    0.35
+  ],
+  "sunColor": [
+    255,
+    201,
+    143
+  ],
+  "ambient": [
+    116,
+    130,
+    154
+  ],
+  "boxes": [
+    {
+      "id": "perimeter_n",
+      "kind": "wall",
+      "x": 0.0,
+      "z": -34.5,
+      "sx": 70.0,
+      "sz": 1.0,
+      "y": 0.0,
+      "h": 3.8,
+      "color": [
+        57,
+        62,
+        63
+      ],
+      "collide": true
+    },
+    {
+      "id": "perimeter_s",
+      "kind": "wall",
+      "x": 0.0,
+      "z": 34.5,
+      "sx": 70.0,
+      "sz": 1.0,
+      "y": 0.0,
+      "h": 3.8,
+      "color": [
+        57,
+        62,
+        63
+      ],
+      "collide": true
+    },
+    {
+      "id": "perimeter_w",
+      "kind": "wall",
+      "x": -34.5,
+      "z": 0.0,
+      "sx": 1.0,
+      "sz": 70.0,
+      "y": 0.0,
+      "h": 3.8,
+      "color": [
+        57,
+        62,
+        63
+      ],
+      "collide": true
+    },
+    {
+      "id": "perimeter_e",
+      "kind": "wall",
+      "x": 34.5,
+      "z": 0.0,
+      "sx": 1.0,
+      "sz": 70.0,
+      "y": 0.0,
+      "h": 3.8,
+      "color": [
+        57,
+        62,
+        63
+      ],
+      "collide": true
+    },
+    {
+      "id": "wreck_spawn",
+      "kind": "cover",
+      "x": -25.5,
+      "z": 26.8,
+      "sx": 4.2,
+      "sz": 1.9,
+      "y": 0.0,
+      "h": 1.25,
+      "color": [
+        91,
+        58,
+        52
+      ],
+      "collide": true
+    },
+    {
+      "id": "detail_001",
+      "kind": "detail",
+      "x": -25.25,
+      "z": 26.8,
+      "sx": 2.184,
+      "sz": 1.634,
+      "y": 1.25,
+      "h": 0.52,
+      "color": [
+        38,
+        55,
+        64
+      ],
+      "collide": false
+    },
+    {
+      "id": "detail_002",
+      "kind": "detail",
+      "x": -26.802,
+      "z": 25.812,
+      "sx": 0.62,
+      "sz": 0.22,
+      "y": 0.12,
+      "h": 0.55,
+      "color": [
+        23,
+        25,
+        26
+      ],
+      "collide": false
+    },
+    {
+      "id": "detail_003",
+      "kind": "detail",
+      "x": -26.802,
+      "z": 27.788,
+      "sx": 0.62,
+      "sz": 0.22,
+      "y": 0.12,
+      "h": 0.55,
+      "color": [
+        23,
+        25,
+        26
+      ],
+      "collide": false
+    },
+    {
+      "id": "detail_004",
+      "kind": "detail",
+      "x": -24.198,
+      "z": 25.812,
+      "sx": 0.62,
+      "sz": 0.22,
+      "y": 0.12,
+      "h": 0.55,
+      "color": [
+        23,
+        25,
+        26
+      ],
+      "collide": false
+    },
+    {
+      "id": "detail_005",
+      "kind": "detail",
+      "x": -24.198,
+      "z": 27.788,
+      "sx": 0.62,
+      "sz": 0.22,
+      "y": 0.12,
+      "h": 0.55,
+      "color": [
+        23,
+        25,
+        26
+      ],
+      "collide": false
+    },
+    {
+      "id": "vault_spawn",
+      "kind": "vault",
+      "x": -24.2,
+      "z": 22.8,
+      "sx": 4.2,
+      "sz": 0.65,
+      "y": 0.0,
+      "h": 0.95,
+      "color": [
+        107,
+        109,
+        104
+      ],
+      "collide": true,
+      "vault": true
+    },
+    {
+      "id": "container_spawn",
+      "kind": "container",
+      "x": -21.2,
+      "z": 30.2,
+      "sx": 5.0,
+      "sz": 2.4,
+      "y": 0.0,
+      "h": 2.6,
+      "color": [
+        65,
+        85,
+        90
+      ],
+      "collide": true
+    },
+    {
+      "id": "crate_spawn_a",
+      "kind": "cover",
+      "x": -31.6,
+      "z": 25.6,
+      "sx": 1.4,
+      "sz": 1.4,
+      "y": 0.0,
+      "h": 1.3,
+      "color": [
+        102,
+        86,
+        58
+      ],
+      "collide": true
+    },
+    {
+      "id": "crate_spawn_b",
+      "kind": "cover",
+      "x": -30.2,
+      "z": 25.2,
+      "sx": 1.0,
+      "sz": 1.0,
+      "y": 0.0,
+      "h": 1.0,
+      "color": [
+        123,
+        104,
+        71
+      ],
+      "collide": true
+    },
+    {
+      "id": "kiosk_spawn",
+      "kind": "cover",
+      "x": -31.9,
+      "z": 31.4,
+      "sx": 2.3,
+      "sz": 2.2,
+      "y": 0.0,
+      "h": 2.5,
+      "color": [
+        85,
+        91,
+        85
+      ],
+      "collide": true
+    },
+    {
+      "id": "detail_006",
+      "kind": "detail",
+      "x": -31.9,
+      "z": 31.4,
+      "sx": 2.8,
+      "sz": 2.7,
+      "y": 2.5,
+      "h": 0.16,
+      "color": [
+        62,
+        68,
+        68
+      ],
+      "collide": false
+    },
+    {
+      "id": "detail_007",
+      "kind": "detail",
+      "x": -31.9,
+      "z": 30.26,
+      "sx": 1.2,
+      "sz": 0.12,
+      "y": 1.15,
+      "h": 1.0,
+      "color": [
+        38,
+        55,
+        64
+      ],
+      "collide": false
+    },
+    {
+      "id": "crate_kiosk",
+      "kind": "cover",
+      "x": -29.4,
+      "z": 32.0,
+      "sx": 1.4,
+      "sz": 1.4,
+      "y": 0.0,
+      "h": 1.15,
+      "color": [
+        123,
+        104,
+        71
+      ],
+      "collide": true
+    },
+    {
+      "id": "fence_sw_1",
+      "kind": "fence",
+      "x": -10.0,
+      "z": 17.0,
+      "sx": 0.8,
+      "sz": 4.0,
+      "y": 0.0,
+      "h": 2.3,
+      "color": [
+        63,
+        71,
+        71
+      ],
+      "collide": true
+    },
+    {
+      "id": "fence_sw_2",
+      "kind": "fence",
+      "x": -10.0,
+      "z": 24.5,
+      "sx": 0.8,
+      "sz": 5.0,
+      "y": 0.0,
+      "h": 2.3,
+      "color": [
+        63,
+        71,
+        71
+      ],
+      "collide": true
+    },
+    {
+      "id": "fence_sw_3",
+      "kind": "fence",
+      "x": -10.0,
+      "z": 31.75,
+      "sx": 0.8,
+      "sz": 4.5,
+      "y": 0.0,
+      "h": 2.3,
+      "color": [
+        63,
+        71,
+        71
+      ],
+      "collide": true
+    },
+    {
+      "id": "detail_008",
+      "kind": "detail",
+      "x": -10.0,
+      "z": 15.0,
+      "sx": 0.28,
+      "sz": 0.28,
+      "y": 0.0,
+      "h": 2.55,
+      "color": [
+        70,
+        85,
+        92
+      ],
+      "collide": false
+    },
+    {
+      "id": "detail_009",
+      "kind": "detail",
+      "x": -10.0,
+      "z": 19.0,
+      "sx": 0.28,
+      "sz": 0.28,
+      "y": 0.0,
+      "h": 2.55,
+      "color": [
+        70,
+        85,
+        92
+      ],
+      "collide": false
+    },
+    {
+      "id": "detail_010",
+      "kind": "detail",
+      "x": -10.0,
+      "z": 22.0,
+      "sx": 0.28,
+      "sz": 0.28,
+      "y": 0.0,
+      "h": 2.55,
+      "color": [
+        70,
+        85,
+        92
+      ],
+      "collide": false
+    },
+    {
+      "id": "detail_011",
+      "kind": "detail",
+      "x": -10.0,
+      "z": 27.0,
+      "sx": 0.28,
+      "sz": 0.28,
+      "y": 0.0,
+      "h": 2.55,
+      "color": [
+        70,
+        85,
+        92
+      ],
+      "collide": false
+    },
+    {
+      "id": "detail_012",
+      "kind": "detail",
+      "x": -10.0,
+      "z": 29.5,
+      "sx": 0.28,
+      "sz": 0.28,
+      "y": 0.0,
+      "h": 2.55,
+      "color": [
+        70,
+        85,
+        92
+      ],
+      "collide": false
+    },
+    {
+      "id": "detail_013",
+      "kind": "detail",
+      "x": -10.0,
+      "z": 34.0,
+      "sx": 0.28,
+      "sz": 0.28,
+      "y": 0.0,
+      "h": 2.55,
+      "color": [
+        70,
+        85,
+        92
+      ],
+      "collide": false
+    },
+    {
+      "id": "apt_n_1",
+      "kind": "wall",
+      "x": -25.5,
+      "z": -30.0,
+      "sx": 5.0,
+      "sz": 1.0,
+      "y": 0.0,
+      "h": 6.2,
+      "color": [
+        86,
+        88,
+        82
+      ],
+      "collide": true
+    },
+    {
+      "id": "apt_n_2",
+      "kind": "wall",
+      "x": -15.5,
+      "z": -30.0,
+      "sx": 5.0,
+      "sz": 1.0,
+      "y": 0.0,
+      "h": 6.2,
+      "color": [
+        86,
+        88,
+        82
+      ],
+      "collide": true
+    },
+    {
+      "id": "apt_s_1",
+      "kind": "wall",
+      "x": -26.0,
+      "z": -15.0,
+      "sx": 4.0,
+      "sz": 1.0,
+      "y": 0.0,
+      "h": 6.2,
+      "color": [
+        86,
+        88,
+        82
+      ],
+      "collide": true
+    },
+    {
+      "id": "apt_s_2",
+      "kind": "wall",
+      "x": -15.0,
+      "z": -15.0,
+      "sx": 4.0,
+      "sz": 1.0,
+      "y": 0.0,
+      "h": 6.2,
+      "color": [
+        86,
+        88,
+        82
+      ],
+      "collide": true
+    },
+    {
+      "id": "apt_w_1",
+      "kind": "wall",
+      "x": -28.0,
+      "z": -27.5,
+      "sx": 1.0,
+      "sz": 5.0,
+      "y": 0.0,
+      "h": 6.2,
+      "color": [
+        86,
+        88,
+        82
+      ],
+      "collide": true
+    },
+    {
+      "id": "apt_w_2",
+      "kind": "wall",
+      "x": -28.0,
+      "z": -17.5,
+      "sx": 1.0,
+      "sz": 5.0,
+      "y": 0.0,
+      "h": 6.2,
+      "color": [
+        86,
+        88,
+        82
+      ],
+      "collide": true
+    },
+    {
+      "id": "apt_e_1",
+      "kind": "wall",
+      "x": -13.0,
+      "z": -27.5,
+      "sx": 1.0,
+      "sz": 5.0,
+      "y": 0.0,
+      "h": 6.2,
+      "color": [
+        86,
+        88,
+        82
+      ],
+      "collide": true
+    },
+    {
+      "id": "apt_e_2",
+      "kind": "wall",
+      "x": -13.0,
+      "z": -17.5,
+      "sx": 1.0,
+      "sz": 5.0,
+      "y": 0.0,
+      "h": 6.2,
+      "color": [
+        86,
+        88,
+        82
+      ],
+      "collide": true
+    },
+    {
+      "id": "apt_in_1",
+      "kind": "wall",
+      "x": -25.0,
+      "z": -22.0,
+      "sx": 6.0,
+      "sz": 0.7,
+      "y": 0.0,
+      "h": 3.2,
+      "color": [
+        86,
+        88,
+        82
+      ],
+      "collide": true
+    },
+    {
+      "id": "apt_in_2",
+      "kind": "wall",
+      "x": -15.5,
+      "z": -22.0,
+      "sx": 4.0,
+      "sz": 0.7,
+      "y": 0.0,
+      "h": 3.2,
+      "color": [
+        86,
+        88,
+        82
+      ],
+      "collide": true
+    },
+    {
+      "id": "apt_in_3",
+      "kind": "wall",
+      "x": -20.5,
+      "z": -26.5,
+      "sx": 0.7,
+      "sz": 3.0,
+      "y": 0.0,
+      "h": 3.2,
+      "color": [
+        86,
+        88,
+        82
+      ],
+      "collide": true
+    },
+    {
+      "id": "detail_014",
+      "kind": "detail",
+      "x": -20.5,
+      "z": -28.0,
+      "sx": 1.0,
+      "sz": 0.7,
+      "y": 0.0,
+      "h": 3.2,
+      "color": [
+        86,
+        88,
+        82
+      ],
+      "collide": false
+    },
+    {
+      "id": "trim_015",
+      "kind": "trim",
+      "x": -27.3,
+      "z": -14.44,
+      "sx": 1.25,
+      "sz": 0.12,
+      "y": 3.8,
+      "h": 1.55,
+      "color": [
+        29,
+        40,
+        45
+      ],
+      "collide": false
+    },
+    {
+      "id": "trim_016",
+      "kind": "trim",
+      "x": -24.9,
+      "z": -14.44,
+      "sx": 1.25,
+      "sz": 0.12,
+      "y": 3.8,
+      "h": 1.55,
+      "color": [
+        29,
+        40,
+        45
+      ],
+      "collide": false
+    },
+    {
+      "id": "trim_017",
+      "kind": "trim",
+      "x": -16.0,
+      "z": -14.44,
+      "sx": 1.25,
+      "sz": 0.12,
+      "y": 3.8,
+      "h": 1.55,
+      "color": [
+        29,
+        40,
+        45
+      ],
+      "collide": false
+    },
+    {
+      "id": "trim_018",
+      "kind": "trim",
+      "x": -14.3,
+      "z": -14.44,
+      "sx": 1.25,
+      "sz": 0.12,
+      "y": 3.8,
+      "h": 1.55,
+      "color": [
+        29,
+        40,
+        45
+      ],
+      "collide": false
+    },
+    {
+      "id": "trim_019",
+      "kind": "trim",
+      "x": -26.0,
+      "z": -30.56,
+      "sx": 1.15,
+      "sz": 0.12,
+      "y": 3.8,
+      "h": 1.45,
+      "color": [
+        29,
+        40,
+        45
+      ],
+      "collide": false
+    },
+    {
+      "id": "trim_020",
+      "kind": "trim",
+      "x": -23.6,
+      "z": -30.56,
+      "sx": 1.15,
+      "sz": 0.12,
+      "y": 3.8,
+      "h": 1.45,
+      "color": [
+        29,
+        40,
+        45
+      ],
+      "collide": false
+    },
+    {
+      "id": "trim_021",
+      "kind": "trim",
+      "x": -17.2,
+      "z": -30.56,
+      "sx": 1.15,
+      "sz": 0.12,
+      "y": 3.8,
+      "h": 1.45,
+      "color": [
+        29,
+        40,
+        45
+      ],
+      "collide": false
+    },
+    {
+      "id": "trim_022",
+      "kind": "trim",
+      "x": -14.8,
+      "z": -30.56,
+      "sx": 1.15,
+      "sz": 0.12,
+      "y": 3.8,
+      "h": 1.45,
+      "color": [
+        29,
+        40,
+        45
+      ],
+      "collide": false
+    },
+    {
+      "id": "trim_023",
+      "kind": "trim",
+      "x": -12.44,
+      "z": -28.2,
+      "sx": 0.12,
+      "sz": 1.15,
+      "y": 3.9,
+      "h": 1.45,
+      "color": [
+        29,
+        40,
+        45
+      ],
+      "collide": false
+    },
+    {
+      "id": "trim_024",
+      "kind": "trim",
+      "x": -12.44,
+      "z": -25.8,
+      "sx": 0.12,
+      "sz": 1.15,
+      "y": 3.9,
+      "h": 1.45,
+      "color": [
+        29,
+        40,
+        45
+      ],
+      "collide": false
+    },
+    {
+      "id": "trim_025",
+      "kind": "trim",
+      "x": -12.44,
+      "z": -18.2,
+      "sx": 0.12,
+      "sz": 1.15,
+      "y": 3.9,
+      "h": 1.45,
+      "color": [
+        29,
+        40,
+        45
+      ],
+      "collide": false
+    },
+    {
+      "id": "trim_026",
+      "kind": "trim",
+      "x": -12.44,
+      "z": -16.4,
+      "sx": 0.12,
+      "sz": 1.15,
+      "y": 3.9,
+      "h": 1.45,
+      "color": [
+        29,
+        40,
+        45
+      ],
+      "collide": false
+    },
+    {
+      "id": "trim_027",
+      "kind": "trim",
+      "x": -28.56,
+      "z": -28.0,
+      "sx": 0.12,
+      "sz": 1.2,
+      "y": 4.0,
+      "h": 1.4,
+      "color": [
+        29,
+        40,
+        45
+      ],
+      "collide": false
+    },
+    {
+      "id": "trim_028",
+      "kind": "trim",
+      "x": -28.56,
+      "z": -18.4,
+      "sx": 0.12,
+      "sz": 1.2,
+      "y": 4.0,
+      "h": 1.4,
+      "color": [
+        29,
+        40,
+        45
+      ],
+      "collide": false
+    },
+    {
+      "id": "trim_029",
+      "kind": "trim",
+      "x": -28.56,
+      "z": -16.2,
+      "sx": 0.12,
+      "sz": 1.2,
+      "y": 4.0,
+      "h": 1.4,
+      "color": [
+        29,
+        40,
+        45
+      ],
+      "collide": false
+    },
+    {
+      "id": "detail_030",
+      "kind": "detail",
+      "x": -20.5,
+      "z": -14.25,
+      "sx": 5.4,
+      "sz": 0.6,
+      "y": 3.4,
+      "h": 0.14,
+      "color": [
+        141,
+        63,
+        52
+      ],
+      "collide": false
+    },
+    {
+      "id": "detail_031",
+      "kind": "detail",
+      "x": -20.5,
+      "z": -14.82,
+      "sx": 5.0,
+      "sz": 0.12,
+      "y": 3.55,
+      "h": 1.1,
+      "color": [
+        141,
+        63,
+        52
+      ],
+      "collide": false
+    },
+    {
+      "id": "apt_rubble_1",
+      "kind": "cover",
+      "x": -25.8,
+      "z": -18.0,
+      "sx": 1.5,
+      "sz": 1.5,
+      "y": 0.0,
+      "h": 1.2,
+      "color": [
+        92,
+        87,
+        79
+      ],
+      "collide": true
+    },
+    {
+      "id": "apt_rubble_2",
+      "kind": "cover",
+      "x": -14.7,
+      "z": -23.5,
+      "sx": 1.25,
+      "sz": 1.25,
+      "y": 0.0,
+      "h": 1.15,
+      "color": [
+        92,
+        87,
+        79
+      ],
+      "collide": true
+    },
+    {
+      "id": "detail_032",
+      "kind": "detail",
+      "x": -20.5,
+      "z": -22.5,
+      "sx": 12.0,
+      "sz": 0.25,
+      "y": 5.6,
+      "h": 0.22,
+      "color": [
+        62,
+        68,
+        68
+      ],
+      "collide": false
+    },
+    {
+      "id": "clinic_n_1",
+      "kind": "wall",
+      "x": 15.0,
+      "z": -28.0,
+      "sx": 4.0,
+      "sz": 1.0,
+      "y": 0.0,
+      "h": 4.6,
+      "color": [
+        90,
+        98,
+        93
+      ],
+      "collide": true
+    },
+    {
+      "id": "clinic_n_2",
+      "kind": "wall",
+      "x": 25.0,
+      "z": -28.0,
+      "sx": 4.0,
+      "sz": 1.0,
+      "y": 0.0,
+      "h": 4.6,
+      "color": [
+        90,
+        98,
+        93
+      ],
+      "collide": true
+    },
+    {
+      "id": "clinic_s_1",
+      "kind": "wall",
+      "x": 15.5,
+      "z": -16.0,
+      "sx": 5.0,
+      "sz": 1.0,
+      "y": 0.0,
+      "h": 4.6,
+      "color": [
+        90,
+        98,
+        93
+      ],
+      "collide": true
+    },
+    {
+      "id": "clinic_s_2",
+      "kind": "wall",
+      "x": 24.5,
+      "z": -16.0,
+      "sx": 5.0,
+      "sz": 1.0,
+      "y": 0.0,
+      "h": 4.6,
+      "color": [
+        90,
+        98,
+        93
+      ],
+      "collide": true
+    },
+    {
+      "id": "clinic_w_1",
+      "kind": "wall",
+      "x": 13.0,
+      "z": -26.0,
+      "sx": 1.0,
+      "sz": 4.0,
+      "y": 0.0,
+      "h": 4.6,
+      "color": [
+        90,
+        98,
+        93
+      ],
+      "collide": true
+    },
+    {
+      "id": "clinic_w_2",
+      "kind": "wall",
+      "x": 13.0,
+      "z": -17.5,
+      "sx": 1.0,
+      "sz": 3.0,
+      "y": 0.0,
+      "h": 4.6,
+      "color": [
+        90,
+        98,
+        93
+      ],
+      "collide": true
+    },
+    {
+      "id": "clinic_e_1",
+      "kind": "wall",
+      "x": 27.0,
+      "z": -25.5,
+      "sx": 1.0,
+      "sz": 5.0,
+      "y": 0.0,
+      "h": 4.6,
+      "color": [
+        90,
+        98,
+        93
+      ],
+      "collide": true
+    },
+    {
+      "id": "clinic_e_2",
+      "kind": "wall",
+      "x": 27.0,
+      "z": -17.5,
+      "sx": 1.0,
+      "sz": 3.0,
+      "y": 0.0,
+      "h": 4.6,
+      "color": [
+        90,
+        98,
+        93
+      ],
+      "collide": true
+    },
+    {
+      "id": "clinic_in_1",
+      "kind": "wall",
+      "x": 15.5,
+      "z": -22.0,
+      "sx": 5.0,
+      "sz": 0.7,
+      "y": 0.0,
+      "h": 3.0,
+      "color": [
+        90,
+        98,
+        93
+      ],
+      "collide": true
+    },
+    {
+      "id": "clinic_in_2",
+      "kind": "wall",
+      "x": 24.5,
+      "z": -22.0,
+      "sx": 5.0,
+      "sz": 0.7,
+      "y": 0.0,
+      "h": 3.0,
+      "color": [
+        90,
+        98,
+        93
+      ],
+      "collide": true
+    },
+    {
+      "id": "trim_033",
+      "kind": "trim",
+      "x": 14.6,
+      "z": -16.44,
+      "sx": 1.1,
+      "sz": 0.12,
+      "y": 2.7,
+      "h": 1.35,
+      "color": [
+        38,
+        55,
+        64
+      ],
+      "collide": false
+    },
+    {
+      "id": "trim_034",
+      "kind": "trim",
+      "x": 16.2,
+      "z": -16.44,
+      "sx": 1.1,
+      "sz": 0.12,
+      "y": 2.7,
+      "h": 1.35,
+      "color": [
+        38,
+        55,
+        64
+      ],
+      "collide": false
+    },
+    {
+      "id": "trim_035",
+      "kind": "trim",
+      "x": 23.8,
+      "z": -16.44,
+      "sx": 1.1,
+      "sz": 0.12,
+      "y": 2.7,
+      "h": 1.35,
+      "color": [
+        38,
+        55,
+        64
+      ],
+      "collide": false
+    },
+    {
+      "id": "trim_036",
+      "kind": "trim",
+      "x": 25.4,
+      "z": -16.44,
+      "sx": 1.1,
+      "sz": 0.12,
+      "y": 2.7,
+      "h": 1.35,
+      "color": [
+        38,
+        55,
+        64
+      ],
+      "collide": false
+    },
+    {
+      "id": "trim_037",
+      "kind": "trim",
+      "x": 14.4,
+      "z": -28.56,
+      "sx": 1.1,
+      "sz": 0.12,
+      "y": 2.6,
+      "h": 1.2,
+      "color": [
+        29,
+        40,
+        45
+      ],
+      "collide": false
+    },
+    {
+      "id": "trim_038",
+      "kind": "trim",
+      "x": 25.5,
+      "z": -28.56,
+      "sx": 1.1,
+      "sz": 0.12,
+      "y": 2.6,
+      "h": 1.2,
+      "color": [
+        29,
+        40,
+        45
+      ],
+      "collide": false
+    },
+    {
+      "id": "trim_039",
+      "kind": "trim",
+      "x": 12.44,
+      "z": -26.0,
+      "sx": 0.12,
+      "sz": 1.0,
+      "y": 2.6,
+      "h": 1.25,
+      "color": [
+        29,
+        40,
+        45
+      ],
+      "collide": false
+    },
+    {
+      "id": "trim_040",
+      "kind": "trim",
+      "x": 12.44,
+      "z": -17.2,
+      "sx": 0.12,
+      "sz": 1.0,
+      "y": 2.6,
+      "h": 1.25,
+      "color": [
+        29,
+        40,
+        45
+      ],
+      "collide": false
+    },
+    {
+      "id": "trim_041",
+      "kind": "trim",
+      "x": 27.56,
+      "z": -26.8,
+      "sx": 0.12,
+      "sz": 1.1,
+      "y": 2.6,
+      "h": 1.25,
+      "color": [
+        29,
+        40,
+        45
+      ],
+      "collide": false
+    },
+    {
+      "id": "trim_042",
+      "kind": "trim",
+      "x": 27.56,
+      "z": -17.0,
+      "sx": 0.12,
+      "sz": 1.1,
+      "y": 2.6,
+      "h": 1.25,
+      "color": [
+        29,
+        40,
+        45
+      ],
+      "collide": false
+    },
+    {
+      "id": "detail_043",
+      "kind": "detail",
+      "x": 20.0,
+      "z": -15.42,
+      "sx": 1.7,
+      "sz": 0.12,
+      "y": 2.85,
+      "h": 1.0,
+      "color": [
+        70,
+        99,
+        84
+      ],
+      "collide": false
+    },
+    {
+      "id": "detail_044",
+      "kind": "detail",
+      "x": 20.0,
+      "z": -15.34,
+      "sx": 0.18,
+      "sz": 0.08,
+      "y": 3.12,
+      "h": 0.48,
+      "color": [
+        217,
+        217,
+        207
+      ],
+      "collide": false
+    },
+    {
+      "id": "detail_045",
+      "kind": "detail",
+      "x": 20.0,
+      "z": -15.34,
+      "sx": 0.48,
+      "sz": 0.08,
+      "y": 3.27,
+      "h": 0.18,
+      "color": [
+        217,
+        217,
+        207
+      ],
+      "collide": false
+    },
+    {
+      "id": "detail_046",
+      "kind": "detail",
+      "x": 20.0,
+      "z": -15.2,
+      "sx": 4.0,
+      "sz": 0.75,
+      "y": 3.0,
+      "h": 0.1,
+      "color": [
+        61,
+        90,
+        79
+      ],
+      "collide": false
+    },
+    {
+      "id": "clinic_counter",
+      "kind": "cover",
+      "x": 22.5,
+      "z": -24.2,
+      "sx": 4.0,
+      "sz": 0.8,
+      "y": 0.0,
+      "h": 1.05,
+      "color": [
+        70,
+        85,
+        92
+      ],
+      "collide": true,
+      "vault": true,
+      "note": "low counter can be vaulted"
+    },
+    {
+      "id": "clinic_supply",
+      "kind": "cover",
+      "x": 14.9,
+      "z": -19.2,
+      "sx": 1.3,
+      "sz": 1.3,
+      "y": 0.0,
+      "h": 1.15,
+      "color": [
+        123,
+        104,
+        71
+      ],
+      "collide": true
+    },
+    {
+      "id": "detail_047",
+      "kind": "detail",
+      "x": 25.8,
+      "z": -25.9,
+      "sx": 0.45,
+      "sz": 3.0,
+      "y": 1.6,
+      "h": 1.9,
+      "color": [
+        70,
+        85,
+        92
+      ],
+      "collide": false
+    },
+    {
+      "id": "detail_048",
+      "kind": "detail",
+      "x": 14.3,
+      "z": -26.2,
+      "sx": 0.45,
+      "sz": 3.2,
+      "y": 1.6,
+      "h": 1.9,
+      "color": [
+        70,
+        85,
+        92
+      ],
+      "collide": false
+    },
+    {
+      "id": "wh_n_1",
+      "kind": "wall",
+      "x": 13.5,
+      "z": 13.0,
+      "sx": 3.0,
+      "sz": 1.0,
+      "y": 0.0,
+      "h": 5.2,
+      "color": [
+        78,
+        81,
+        75
+      ],
+      "collide": true
+    },
+    {
+      "id": "wh_n_2",
+      "kind": "wall",
+      "x": 26.0,
+      "z": 13.0,
+      "sx": 4.0,
+      "sz": 1.0,
+      "y": 0.0,
+      "h": 5.2,
+      "color": [
+        78,
+        81,
+        75
+      ],
+      "collide": true
+    },
+    {
+      "id": "wh_header_n",
+      "kind": "trim",
+      "x": 19.5,
+      "z": 13.0,
+      "sx": 9.0,
+      "sz": 1.0,
+      "y": 4.4,
+      "h": 0.8,
+      "color": [
+        78,
+        81,
+        75
+      ],
+      "collide": false
+    },
+    {
+      "id": "wh_s_1",
+      "kind": "wall",
+      "x": 14.5,
+      "z": 29.0,
+      "sx": 5.0,
+      "sz": 1.0,
+      "y": 0.0,
+      "h": 5.2,
+      "color": [
+        78,
+        81,
+        75
+      ],
+      "collide": true
+    },
+    {
+      "id": "wh_s_2",
+      "kind": "wall",
+      "x": 25.0,
+      "z": 29.0,
+      "sx": 6.0,
+      "sz": 1.0,
+      "y": 0.0,
+      "h": 5.2,
+      "color": [
+        78,
+        81,
+        75
+      ],
+      "collide": true
+    },
+    {
+      "id": "wh_w_1",
+      "kind": "wall",
+      "x": 12.0,
+      "z": 15.0,
+      "sx": 1.0,
+      "sz": 4.0,
+      "y": 0.0,
+      "h": 5.2,
+      "color": [
+        78,
+        81,
+        75
+      ],
+      "collide": true
+    },
+    {
+      "id": "wh_w_2",
+      "kind": "wall",
+      "x": 12.0,
+      "z": 26.0,
+      "sx": 1.0,
+      "sz": 6.0,
+      "y": 0.0,
+      "h": 5.2,
+      "color": [
+        78,
+        81,
+        75
+      ],
+      "collide": true
+    },
+    {
+      "id": "wh_e_1",
+      "kind": "wall",
+      "x": 28.0,
+      "z": 15.5,
+      "sx": 1.0,
+      "sz": 5.0,
+      "y": 0.0,
+      "h": 5.2,
+      "color": [
+        78,
+        81,
+        75
+      ],
+      "collide": true
+    },
+    {
+      "id": "wh_e_2",
+      "kind": "wall",
+      "x": 28.0,
+      "z": 26.5,
+      "sx": 1.0,
+      "sz": 5.0,
+      "y": 0.0,
+      "h": 5.2,
+      "color": [
+        78,
+        81,
+        75
+      ],
+      "collide": true
+    },
+    {
+      "id": "detail_049",
+      "kind": "detail",
+      "x": 13.5,
+      "z": 13.0,
+      "sx": 3.2,
+      "sz": 0.3,
+      "y": 5.0,
+      "h": 0.25,
+      "color": [
+        62,
+        68,
+        68
+      ],
+      "collide": false
+    },
+    {
+      "id": "detail_050",
+      "kind": "detail",
+      "x": 26.0,
+      "z": 13.0,
+      "sx": 4.2,
+      "sz": 0.3,
+      "y": 5.0,
+      "h": 0.25,
+      "color": [
+        62,
+        68,
+        68
+      ],
+      "collide": false
+    },
+    {
+      "id": "detail_051",
+      "kind": "detail",
+      "x": 14.5,
+      "z": 29.0,
+      "sx": 5.2,
+      "sz": 0.3,
+      "y": 5.0,
+      "h": 0.25,
+      "color": [
+        62,
+        68,
+        68
+      ],
+      "collide": false
+    },
+    {
+      "id": "detail_052",
+      "kind": "detail",
+      "x": 25.0,
+      "z": 29.0,
+      "sx": 6.2,
+      "sz": 0.3,
+      "y": 5.0,
+      "h": 0.25,
+      "color": [
+        62,
+        68,
+        68
+      ],
+      "collide": false
+    },
+    {
+      "id": "detail_053",
+      "kind": "detail",
+      "x": 12.0,
+      "z": 15.0,
+      "sx": 0.3,
+      "sz": 4.2,
+      "y": 5.0,
+      "h": 0.25,
+      "color": [
+        62,
+        68,
+        68
+      ],
+      "collide": false
+    },
+    {
+      "id": "detail_054",
+      "kind": "detail",
+      "x": 12.0,
+      "z": 26.0,
+      "sx": 0.3,
+      "sz": 6.2,
+      "y": 5.0,
+      "h": 0.25,
+      "color": [
+        62,
+        68,
+        68
+      ],
+      "collide": false
+    },
+    {
+      "id": "detail_055",
+      "kind": "detail",
+      "x": 28.0,
+      "z": 15.5,
+      "sx": 0.3,
+      "sz": 5.2,
+      "y": 5.0,
+      "h": 0.25,
+      "color": [
+        62,
+        68,
+        68
+      ],
+      "collide": false
+    },
+    {
+      "id": "detail_056",
+      "kind": "detail",
+      "x": 28.0,
+      "z": 26.5,
+      "sx": 0.3,
+      "sz": 5.2,
+      "y": 5.0,
+      "h": 0.25,
+      "color": [
+        62,
+        68,
+        68
+      ],
+      "collide": false
+    },
+    {
+      "id": "detail_057",
+      "kind": "detail",
+      "x": 19.5,
+      "z": 12.42,
+      "sx": 5.5,
+      "sz": 0.12,
+      "y": 3.85,
+      "h": 0.75,
+      "color": [
+        143,
+        108,
+        60
+      ],
+      "collide": false
+    },
+    {
+      "id": "trim_058",
+      "kind": "trim",
+      "x": 19.5,
+      "z": 12.42,
+      "sx": 0.12,
+      "sz": 0.12,
+      "y": 3.95,
+      "h": 0.55,
+      "color": [
+        217,
+        217,
+        207
+      ],
+      "collide": false
+    },
+    {
+      "id": "trim_059",
+      "kind": "trim",
+      "x": 13.8,
+      "z": 29.56,
+      "sx": 1.0,
+      "sz": 0.12,
+      "y": 3.4,
+      "h": 1.1,
+      "color": [
+        29,
+        40,
+        45
+      ],
+      "collide": false
+    },
+    {
+      "id": "trim_060",
+      "kind": "trim",
+      "x": 15.6,
+      "z": 29.56,
+      "sx": 1.0,
+      "sz": 0.12,
+      "y": 3.4,
+      "h": 1.1,
+      "color": [
+        29,
+        40,
+        45
+      ],
+      "collide": false
+    },
+    {
+      "id": "trim_061",
+      "kind": "trim",
+      "x": 27.56,
+      "z": 14.6,
+      "sx": 0.12,
+      "sz": 1.0,
+      "y": 3.4,
+      "h": 1.1,
+      "color": [
+        29,
+        40,
+        45
+      ],
+      "collide": false
+    },
+    {
+      "id": "trim_062",
+      "kind": "trim",
+      "x": 27.56,
+      "z": 16.4,
+      "sx": 0.12,
+      "sz": 1.0,
+      "y": 3.4,
+      "h": 1.1,
+      "color": [
+        29,
+        40,
+        45
+      ],
+      "collide": false
+    },
+    {
+      "id": "old_bus",
+      "kind": "bus",
+      "x": 24.4,
+      "z": 20.8,
+      "sx": 4.6,
+      "sz": 2.0,
+      "y": 0.0,
+      "h": 1.9,
+      "color": [
+        106,
+        90,
+        63
+      ],
+      "collide": true
+    },
+    {
+      "id": "detail_063",
+      "kind": "detail",
+      "x": 24.4,
+      "z": 20.8,
+      "sx": 4.0,
+      "sz": 1.7,
+      "y": 1.9,
+      "h": 0.45,
+      "color": [
+        38,
+        55,
+        64
+      ],
+      "collide": false
+    },
+    {
+      "id": "detail_064",
+      "kind": "detail",
+      "x": 22.8,
+      "z": 19.73,
+      "sx": 0.6,
+      "sz": 0.22,
+      "y": 0.15,
+      "h": 0.6,
+      "color": [
+        23,
+        25,
+        26
+      ],
+      "collide": false
+    },
+    {
+      "id": "detail_065",
+      "kind": "detail",
+      "x": 22.8,
+      "z": 21.87,
+      "sx": 0.6,
+      "sz": 0.22,
+      "y": 0.15,
+      "h": 0.6,
+      "color": [
+        23,
+        25,
+        26
+      ],
+      "collide": false
+    },
+    {
+      "id": "detail_066",
+      "kind": "detail",
+      "x": 26.0,
+      "z": 19.73,
+      "sx": 0.6,
+      "sz": 0.22,
+      "y": 0.15,
+      "h": 0.6,
+      "color": [
+        23,
+        25,
+        26
+      ],
+      "collide": false
+    },
+    {
+      "id": "detail_067",
+      "kind": "detail",
+      "x": 26.0,
+      "z": 21.87,
+      "sx": 0.6,
+      "sz": 0.22,
+      "y": 0.15,
+      "h": 0.6,
+      "color": [
+        23,
+        25,
+        26
+      ],
+      "collide": false
+    },
+    {
+      "id": "wh_tarp_stack",
+      "kind": "cover",
+      "x": 16.0,
+      "z": 16.0,
+      "sx": 1.8,
+      "sz": 1.8,
+      "y": 0.0,
+      "h": 1.5,
+      "color": [
+        61,
+        90,
+        79
+      ],
+      "collide": true
+    },
+    {
+      "id": "wh_crate_big",
+      "kind": "cover",
+      "x": 26.0,
+      "z": 26.8,
+      "sx": 2.0,
+      "sz": 2.0,
+      "y": 0.0,
+      "h": 1.7,
+      "color": [
+        102,
+        86,
+        58
+      ],
+      "collide": true
+    },
+    {
+      "id": "vault_wh_in",
+      "kind": "vault",
+      "x": 21.0,
+      "z": 17.8,
+      "sx": 4.2,
+      "sz": 0.7,
+      "y": 0.0,
+      "h": 0.95,
+      "color": [
+        107,
+        109,
+        104
+      ],
+      "collide": true,
+      "vault": true
+    },
+    {
+      "id": "low_wall_wh_in2",
+      "kind": "cover",
+      "x": 15.5,
+      "z": 22.2,
+      "sx": 0.7,
+      "sz": 3.2,
+      "y": 0.0,
+      "h": 0.95,
+      "color": [
+        107,
+        109,
+        104
+      ],
+      "collide": true
+    },
+    {
+      "id": "wh_crate_mid",
+      "kind": "cover",
+      "x": 19.2,
+      "z": 24.2,
+      "sx": 1.5,
+      "sz": 1.5,
+      "y": 0.0,
+      "h": 1.2,
+      "color": [
+        123,
+        104,
+        71
+      ],
+      "collide": true
+    },
+    {
+      "id": "guard_booth",
+      "kind": "cover",
+      "x": -2.0,
+      "z": -2.0,
+      "sx": 2.6,
+      "sz": 2.6,
+      "y": 0.0,
+      "h": 2.8,
+      "color": [
+        85,
+        91,
+        85
+      ],
+      "collide": true
+    },
+    {
+      "id": "detail_068",
+      "kind": "detail",
+      "x": -2.0,
+      "z": -2.0,
+      "sx": 3.0,
+      "sz": 3.0,
+      "y": 2.8,
+      "h": 0.16,
+      "color": [
+        62,
+        68,
+        68
+      ],
+      "collide": false
+    },
+    {
+      "id": "trim_069",
+      "kind": "trim",
+      "x": -2.0,
+      "z": -0.64,
+      "sx": 1.1,
+      "sz": 0.1,
+      "y": 1.35,
+      "h": 0.9,
+      "color": [
+        38,
+        55,
+        64
+      ],
+      "collide": false
+    },
+    {
+      "id": "trim_070",
+      "kind": "trim",
+      "x": -0.64,
+      "z": -2.0,
+      "sx": 0.1,
+      "sz": 1.1,
+      "y": 1.35,
+      "h": 0.9,
+      "color": [
+        38,
+        55,
+        64
+      ],
+      "collide": false
+    },
+    {
+      "id": "sandbags_1",
+      "kind": "vault",
+      "x": -4.6,
+      "z": -6.5,
+      "sx": 4.0,
+      "sz": 0.8,
+      "y": 0.0,
+      "h": 0.92,
+      "color": [
+        122,
+        109,
+        85
+      ],
+      "collide": true,
+      "vault": true,
+      "note": "low sandbags, vaultable"
+    },
+    {
+      "id": "vault_c1",
+      "kind": "vault",
+      "x": 5.0,
+      "z": 5.5,
+      "sx": 0.7,
+      "sz": 4.0,
+      "y": 0.0,
+      "h": 0.95,
+      "color": [
+        107,
+        109,
+        104
+      ],
+      "collide": true,
+      "vault": true
+    },
+    {
+      "id": "vault_c2",
+      "kind": "vault",
+      "x": -5.0,
+      "z": 9.0,
+      "sx": 5.0,
+      "sz": 0.6,
+      "y": 0.0,
+      "h": 0.95,
+      "color": [
+        107,
+        109,
+        104
+      ],
+      "collide": true,
+      "vault": true
+    },
+    {
+      "id": "vault_c3",
+      "kind": "vault",
+      "x": 0.0,
+      "z": 12.0,
+      "sx": 5.0,
+      "sz": 0.65,
+      "y": 0.0,
+      "h": 0.95,
+      "color": [
+        107,
+        109,
+        104
+      ],
+      "collide": true,
+      "vault": true
+    },
+    {
+      "id": "vault_c4",
+      "kind": "vault",
+      "x": 8.0,
+      "z": 0.0,
+      "sx": 0.65,
+      "sz": 4.2,
+      "y": 0.0,
+      "h": 0.95,
+      "color": [
+        107,
+        109,
+        104
+      ],
+      "collide": true,
+      "vault": true
+    },
+    {
+      "id": "vault_c6",
+      "kind": "vault",
+      "x": 0.0,
+      "z": -12.3,
+      "sx": 4.0,
+      "sz": 0.65,
+      "y": 0.0,
+      "h": 0.95,
+      "color": [
+        107,
+        109,
+        104
+      ],
+      "collide": true,
+      "vault": true
+    },
+    {
+      "id": "fence_c_n_1",
+      "kind": "fence",
+      "x": -5.0,
+      "z": -12.3,
+      "sx": 5.0,
+      "sz": 0.8,
+      "y": 0.0,
+      "h": 2.3,
+      "color": [
+        63,
+        71,
+        71
+      ],
+      "collide": true
+    },
+    {
+      "id": "fence_c_n_2",
+      "kind": "fence",
+      "x": 5.0,
+      "z": -12.3,
+      "sx": 5.0,
+      "sz": 0.8,
+      "y": 0.0,
+      "h": 2.3,
+      "color": [
+        63,
+        71,
+        71
+      ],
+      "collide": true
+    },
+    {
+      "id": "detail_071",
+      "kind": "detail",
+      "x": -8.0,
+      "z": -12.3,
+      "sx": 0.28,
+      "sz": 0.28,
+      "y": 0.0,
+      "h": 2.55,
+      "color": [
+        70,
+        85,
+        92
+      ],
+      "collide": false
+    },
+    {
+      "id": "detail_072",
+      "kind": "detail",
+      "x": -2.0,
+      "z": -12.3,
+      "sx": 0.28,
+      "sz": 0.28,
+      "y": 0.0,
+      "h": 2.55,
+      "color": [
+        70,
+        85,
+        92
+      ],
+      "collide": false
+    },
+    {
+      "id": "detail_073",
+      "kind": "detail",
+      "x": 2.0,
+      "z": -12.3,
+      "sx": 0.28,
+      "sz": 0.28,
+      "y": 0.0,
+      "h": 2.55,
+      "color": [
+        70,
+        85,
+        92
+      ],
+      "collide": false
+    },
+    {
+      "id": "detail_074",
+      "kind": "detail",
+      "x": 8.0,
+      "z": -12.3,
+      "sx": 0.28,
+      "sz": 0.28,
+      "y": 0.0,
+      "h": 2.55,
+      "color": [
+        70,
+        85,
+        92
+      ],
+      "collide": false
+    },
+    {
+      "id": "fence_c_w_1",
+      "kind": "fence",
+      "x": -10.0,
+      "z": -9.5,
+      "sx": 0.8,
+      "sz": 5.0,
+      "y": 0.0,
+      "h": 2.4,
+      "color": [
+        63,
+        71,
+        71
+      ],
+      "collide": true
+    },
+    {
+      "id": "fence_c_w_2",
+      "kind": "fence",
+      "x": -10.0,
+      "z": -1.0,
+      "sx": 0.8,
+      "sz": 6.0,
+      "y": 0.0,
+      "h": 2.4,
+      "color": [
+        63,
+        71,
+        71
+      ],
+      "collide": true
+    },
+    {
+      "id": "fence_c_w_3",
+      "kind": "fence",
+      "x": -10.0,
+      "z": 6.75,
+      "sx": 0.8,
+      "sz": 4.5,
+      "y": 0.0,
+      "h": 2.4,
+      "color": [
+        63,
+        71,
+        71
+      ],
+      "collide": true
+    },
+    {
+      "id": "detail_075",
+      "kind": "detail",
+      "x": -10.0,
+      "z": -12.0,
+      "sx": 0.28,
+      "sz": 0.28,
+      "y": 0.0,
+      "h": 2.65,
+      "color": [
+        70,
+        85,
+        92
+      ],
+      "collide": false
+    },
+    {
+      "id": "detail_076",
+      "kind": "detail",
+      "x": -10.0,
+      "z": -7.0,
+      "sx": 0.28,
+      "sz": 0.28,
+      "y": 0.0,
+      "h": 2.65,
+      "color": [
+        70,
+        85,
+        92
+      ],
+      "collide": false
+    },
+    {
+      "id": "detail_077",
+      "kind": "detail",
+      "x": -10.0,
+      "z": -4.0,
+      "sx": 0.28,
+      "sz": 0.28,
+      "y": 0.0,
+      "h": 2.65,
+      "color": [
+        70,
+        85,
+        92
+      ],
+      "collide": false
+    },
+    {
+      "id": "detail_078",
+      "kind": "detail",
+      "x": -10.0,
+      "z": 2.0,
+      "sx": 0.28,
+      "sz": 0.28,
+      "y": 0.0,
+      "h": 2.65,
+      "color": [
+        70,
+        85,
+        92
+      ],
+      "collide": false
+    },
+    {
+      "id": "detail_079",
+      "kind": "detail",
+      "x": -10.0,
+      "z": 4.5,
+      "sx": 0.28,
+      "sz": 0.28,
+      "y": 0.0,
+      "h": 2.65,
+      "color": [
+        70,
+        85,
+        92
+      ],
+      "collide": false
+    },
+    {
+      "id": "detail_080",
+      "kind": "detail",
+      "x": -10.0,
+      "z": 9.0,
+      "sx": 0.28,
+      "sz": 0.28,
+      "y": 0.0,
+      "h": 2.65,
+      "color": [
+        70,
+        85,
+        92
+      ],
+      "collide": false
+    },
+    {
+      "id": "cover_c_crates_1",
+      "kind": "cover",
+      "x": 2.6,
+      "z": 1.5,
+      "sx": 1.6,
+      "sz": 1.6,
+      "y": 0.0,
+      "h": 1.4,
+      "color": [
+        123,
+        104,
+        71
+      ],
+      "collide": true
+    },
+    {
+      "id": "cover_c_crates_2",
+      "kind": "cover",
+      "x": 3.9,
+      "z": 2.7,
+      "sx": 1.15,
+      "sz": 1.15,
+      "y": 0.0,
+      "h": 1.05,
+      "color": [
+        102,
+        86,
+        58
+      ],
+      "collide": true
+    },
+    {
+      "id": "cover_c_crates_3",
+      "kind": "cover",
+      "x": -6.2,
+      "z": -4.2,
+      "sx": 1.5,
+      "sz": 1.5,
+      "y": 0.0,
+      "h": 1.2,
+      "color": [
+        123,
+        104,
+        71
+      ],
+      "collide": true
+    },
+    {
+      "id": "cover_c_crates_4",
+      "kind": "cover",
+      "x": 6.9,
+      "z": -3.8,
+      "sx": 1.6,
+      "sz": 1.6,
+      "y": 0.0,
+      "h": 1.25,
+      "color": [
+        102,
+        86,
+        58
+      ],
+      "collide": true
+    },
+    {
+      "id": "wreck_center",
+      "kind": "cover",
+      "x": 6.0,
+      "z": -8.8,
+      "sx": 4.0,
+      "sz": 1.8,
+      "y": 0.0,
+      "h": 1.25,
+      "color": [
+        75,
+        79,
+        75
+      ],
+      "collide": true
+    },
+    {
+      "id": "detail_081",
+      "kind": "detail",
+      "x": 6.25,
+      "z": -8.8,
+      "sx": 2.08,
+      "sz": 1.548,
+      "y": 1.25,
+      "h": 0.52,
+      "color": [
+        38,
+        55,
+        64
+      ],
+      "collide": false
+    },
+    {
+      "id": "detail_082",
+      "kind": "detail",
+      "x": 4.76,
+      "z": -9.736,
+      "sx": 0.62,
+      "sz": 0.22,
+      "y": 0.12,
+      "h": 0.55,
+      "color": [
+        23,
+        25,
+        26
+      ],
+      "collide": false
+    },
+    {
+      "id": "detail_083",
+      "kind": "detail",
+      "x": 4.76,
+      "z": -7.864,
+      "sx": 0.62,
+      "sz": 0.22,
+      "y": 0.12,
+      "h": 0.55,
+      "color": [
+        23,
+        25,
+        26
+      ],
+      "collide": false
+    },
+    {
+      "id": "detail_084",
+      "kind": "detail",
+      "x": 7.24,
+      "z": -9.736,
+      "sx": 0.62,
+      "sz": 0.22,
+      "y": 0.12,
+      "h": 0.55,
+      "color": [
+        23,
+        25,
+        26
+      ],
+      "collide": false
+    },
+    {
+      "id": "detail_085",
+      "kind": "detail",
+      "x": 7.24,
+      "z": -7.864,
+      "sx": 0.62,
+      "sz": 0.22,
+      "y": 0.12,
+      "h": 0.55,
+      "color": [
+        23,
+        25,
+        26
+      ],
+      "collide": false
+    },
+    {
+      "id": "trim_086",
+      "kind": "trim",
+      "x": -5.0,
+      "z": 16.5,
+      "sx": 4.0,
+      "sz": 1.8,
+      "y": 2.4,
+      "h": 0.12,
+      "color": [
+        62,
+        68,
+        68
+      ],
+      "collide": false
+    },
+    {
+      "id": "detail_087",
+      "kind": "detail",
+      "x": -6.8,
+      "z": 15.7,
+      "sx": 0.16,
+      "sz": 0.16,
+      "y": 0.0,
+      "h": 2.4,
+      "color": [
+        70,
+        85,
+        92
+      ],
+      "collide": false
+    },
+    {
+      "id": "detail_088",
+      "kind": "detail",
+      "x": -6.8,
+      "z": 17.3,
+      "sx": 0.16,
+      "sz": 0.16,
+      "y": 0.0,
+      "h": 2.4,
+      "color": [
+        70,
+        85,
+        92
+      ],
+      "collide": false
+    },
+    {
+      "id": "detail_089",
+      "kind": "detail",
+      "x": -3.2,
+      "z": 15.7,
+      "sx": 0.16,
+      "sz": 0.16,
+      "y": 0.0,
+      "h": 2.4,
+      "color": [
+        70,
+        85,
+        92
+      ],
+      "collide": false
+    },
+    {
+      "id": "detail_090",
+      "kind": "detail",
+      "x": -3.2,
+      "z": 17.3,
+      "sx": 0.16,
+      "sz": 0.16,
+      "y": 0.0,
+      "h": 2.4,
+      "color": [
+        70,
+        85,
+        92
+      ],
+      "collide": false
+    },
+    {
+      "id": "bus_stop_bench",
+      "kind": "cover",
+      "x": -5.0,
+      "z": 16.5,
+      "sx": 3.2,
+      "sz": 0.6,
+      "y": 0.0,
+      "h": 0.55,
+      "color": [
+        107,
+        109,
+        104
+      ],
+      "collide": true
+    },
+    {
+      "id": "vault_s_1",
+      "kind": "vault",
+      "x": 5.5,
+      "z": 20.0,
+      "sx": 4.2,
+      "sz": 0.65,
+      "y": 0.0,
+      "h": 0.95,
+      "color": [
+        107,
+        109,
+        104
+      ],
+      "collide": true,
+      "vault": true
+    },
+    {
+      "id": "wreck_south",
+      "kind": "cover",
+      "x": 0.0,
+      "z": 23.0,
+      "sx": 4.0,
+      "sz": 1.8,
+      "y": 0.0,
+      "h": 1.25,
+      "color": [
+        75,
+        79,
+        75
+      ],
+      "collide": true
+    },
+    {
+      "id": "detail_091",
+      "kind": "detail",
+      "x": 0.25,
+      "z": 23.0,
+      "sx": 2.08,
+      "sz": 1.548,
+      "y": 1.25,
+      "h": 0.52,
+      "color": [
+        38,
+        55,
+        64
+      ],
+      "collide": false
+    },
+    {
+      "id": "detail_092",
+      "kind": "detail",
+      "x": -1.24,
+      "z": 22.064,
+      "sx": 0.62,
+      "sz": 0.22,
+      "y": 0.12,
+      "h": 0.55,
+      "color": [
+        23,
+        25,
+        26
+      ],
+      "collide": false
+    },
+    {
+      "id": "detail_093",
+      "kind": "detail",
+      "x": -1.24,
+      "z": 23.936,
+      "sx": 0.62,
+      "sz": 0.22,
+      "y": 0.12,
+      "h": 0.55,
+      "color": [
+        23,
+        25,
+        26
+      ],
+      "collide": false
+    },
+    {
+      "id": "detail_094",
+      "kind": "detail",
+      "x": 1.24,
+      "z": 22.064,
+      "sx": 0.62,
+      "sz": 0.22,
+      "y": 0.12,
+      "h": 0.55,
+      "color": [
+        23,
+        25,
+        26
+      ],
+      "collide": false
+    },
+    {
+      "id": "detail_095",
+      "kind": "detail",
+      "x": 1.24,
+      "z": 23.936,
+      "sx": 0.62,
+      "sz": 0.22,
+      "y": 0.12,
+      "h": 0.55,
+      "color": [
+        23,
+        25,
+        26
+      ],
+      "collide": false
+    },
+    {
+      "id": "low_wall_s_2",
+      "kind": "cover",
+      "x": 4.2,
+      "z": 27.0,
+      "sx": 4.0,
+      "sz": 0.6,
+      "y": 0.0,
+      "h": 0.95,
+      "color": [
+        107,
+        109,
+        104
+      ],
+      "collide": true
+    },
+    {
+      "id": "cover_s_east",
+      "kind": "cover",
+      "x": 6.9,
+      "z": 33.0,
+      "sx": 1.6,
+      "sz": 1.6,
+      "y": 0.0,
+      "h": 1.25,
+      "color": [
+        123,
+        104,
+        71
+      ],
+      "collide": true
+    },
+    {
+      "id": "vault_w_1",
+      "kind": "vault",
+      "x": -16.0,
+      "z": -4.0,
+      "sx": 4.4,
+      "sz": 0.65,
+      "y": 0.0,
+      "h": 0.95,
+      "color": [
+        107,
+        109,
+        104
+      ],
+      "collide": true,
+      "vault": true
+    },
+    {
+      "id": "low_wall_w_2",
+      "kind": "cover",
+      "x": -22.0,
+      "z": -9.0,
+      "sx": 4.4,
+      "sz": 0.65,
+      "y": 0.0,
+      "h": 0.95,
+      "color": [
+        107,
+        109,
+        104
+      ],
+      "collide": true
+    },
+    {
+      "id": "low_wall_w_3",
+      "kind": "cover",
+      "x": -25.0,
+      "z": 12.0,
+      "sx": 0.65,
+      "sz": 4.2,
+      "y": 0.0,
+      "h": 0.95,
+      "color": [
+        107,
+        109,
+        104
+      ],
+      "collide": true
+    },
+    {
+      "id": "vault_e_1",
+      "kind": "vault",
+      "x": 10.0,
+      "z": -16.5,
+      "sx": 0.65,
+      "sz": 4.0,
+      "y": 0.0,
+      "h": 0.95,
+      "color": [
+        107,
+        109,
+        104
+      ],
+      "collide": true,
+      "vault": true
+    },
+    {
+      "id": "vault_e_2",
+      "kind": "vault",
+      "x": 20.0,
+      "z": 3.0,
+      "sx": 4.4,
+      "sz": 0.6,
+      "y": 0.0,
+      "h": 0.95,
+      "color": [
+        107,
+        109,
+        104
+      ],
+      "collide": true,
+      "vault": true
+    },
+    {
+      "id": "low_wall_e_3",
+      "kind": "cover",
+      "x": 24.0,
+      "z": 10.0,
+      "sx": 3.4,
+      "sz": 0.6,
+      "y": 0.0,
+      "h": 0.95,
+      "color": [
+        107,
+        109,
+        104
+      ],
+      "collide": true
+    },
+    {
+      "id": "low_wall_e_4",
+      "kind": "cover",
+      "x": 16.2,
+      "z": 11.0,
+      "sx": 3.6,
+      "sz": 0.6,
+      "y": 0.0,
+      "h": 0.95,
+      "color": [
+        107,
+        109,
+        104
+      ],
+      "collide": true
+    },
+    {
+      "id": "vault_e_5",
+      "kind": "vault",
+      "x": 28.0,
+      "z": -5.0,
+      "sx": 0.65,
+      "sz": 4.0,
+      "y": 0.0,
+      "h": 0.95,
+      "color": [
+        107,
+        109,
+        104
+      ],
+      "collide": true,
+      "vault": true
+    },
+    {
+      "id": "cover_e_crate_1",
+      "kind": "cover",
+      "x": 11.0,
+      "z": -10.2,
+      "sx": 1.7,
+      "sz": 1.7,
+      "y": 0.0,
+      "h": 1.45,
+      "color": [
+        102,
+        86,
+        58
+      ],
+      "collide": true
+    },
+    {
+      "id": "truck_e",
+      "kind": "cover",
+      "x": 31.2,
+      "z": -12.0,
+      "sx": 3.0,
+      "sz": 5.4,
+      "y": 0.0,
+      "h": 2.5,
+      "color": [
+        65,
+        85,
+        90
+      ],
+      "collide": true
+    },
+    {
+      "id": "detail_096",
+      "kind": "detail",
+      "x": 31.2,
+      "z": -9.55,
+      "sx": 2.6,
+      "sz": 0.1,
+      "y": 1.3,
+      "h": 0.9,
+      "color": [
+        38,
+        55,
+        64
+      ],
+      "collide": false
+    },
+    {
+      "id": "cover_e_crate_2",
+      "kind": "cover",
+      "x": 30.5,
+      "z": 9.5,
+      "sx": 1.6,
+      "sz": 1.6,
+      "y": 0.0,
+      "h": 1.3,
+      "color": [
+        123,
+        104,
+        71
+      ],
+      "collide": true
+    },
+    {
+      "id": "cover_w_crate_1",
+      "kind": "cover",
+      "x": -31.5,
+      "z": -4.0,
+      "sx": 1.8,
+      "sz": 1.8,
+      "y": 0.0,
+      "h": 1.4,
+      "color": [
+        102,
+        86,
+        58
+      ],
+      "collide": true
+    },
+    {
+      "id": "low_wall_w_4",
+      "kind": "cover",
+      "x": -21.0,
+      "z": 7.5,
+      "sx": 4.2,
+      "sz": 0.65,
+      "y": 0.0,
+      "h": 0.95,
+      "color": [
+        107,
+        109,
+        104
+      ],
+      "collide": true
+    },
+    {
+      "id": "fence_w_mid",
+      "kind": "fence",
+      "x": -16.5,
+      "z": 3.0,
+      "sx": 0.7,
+      "sz": 4.0,
+      "y": 0.0,
+      "h": 2.2,
+      "color": [
+        63,
+        71,
+        71
+      ],
+      "collide": true
+    },
+    {
+      "id": "detail_097",
+      "kind": "detail",
+      "x": -16.5,
+      "z": 1.0,
+      "sx": 0.26,
+      "sz": 0.26,
+      "y": 0.0,
+      "h": 2.45,
+      "color": [
+        70,
+        85,
+        92
+      ],
+      "collide": false
+    },
+    {
+      "id": "detail_098",
+      "kind": "detail",
+      "x": -16.5,
+      "z": 5.0,
+      "sx": 0.26,
+      "sz": 0.26,
+      "y": 0.0,
+      "h": 2.45,
+      "color": [
+        70,
+        85,
+        92
+      ],
+      "collide": false
+    },
+    {
+      "id": "decal_099",
+      "kind": "decal",
+      "x": 0.0,
+      "z": 15.0,
+      "sx": 0.16,
+      "sz": 2.6,
+      "y": 0.012,
+      "h": 0.02,
+      "color": [
+        183,
+        163,
+        92
+      ],
+      "collide": false
+    },
+    {
+      "id": "decal_100",
+      "kind": "decal",
+      "x": 0.0,
+      "z": 19.5,
+      "sx": 0.16,
+      "sz": 2.6,
+      "y": 0.012,
+      "h": 0.02,
+      "color": [
+        183,
+        163,
+        92
+      ],
+      "collide": false
+    },
+    {
+      "id": "decal_101",
+      "kind": "decal",
+      "x": 0.0,
+      "z": 28.5,
+      "sx": 0.16,
+      "sz": 2.6,
+      "y": 0.012,
+      "h": 0.02,
+      "color": [
+        183,
+        163,
+        92
+      ],
+      "collide": false
+    },
+    {
+      "id": "decal_102",
+      "kind": "decal",
+      "x": 0.0,
+      "z": 32.0,
+      "sx": 0.16,
+      "sz": 2.6,
+      "y": 0.012,
+      "h": 0.02,
+      "color": [
+        183,
+        163,
+        92
+      ],
+      "collide": false
+    },
+    {
+      "id": "decal_103",
+      "kind": "decal",
+      "x": -30.5,
+      "z": -8.5,
+      "sx": 1.6,
+      "sz": 0.16,
+      "y": 0.012,
+      "h": 0.02,
+      "color": [
+        183,
+        163,
+        92
+      ],
+      "collide": false
+    },
+    {
+      "id": "decal_104",
+      "kind": "decal",
+      "x": -30.5,
+      "z": -4.0,
+      "sx": 1.6,
+      "sz": 0.16,
+      "y": 0.012,
+      "h": 0.02,
+      "color": [
+        183,
+        163,
+        92
+      ],
+      "collide": false
+    },
+    {
+      "id": "decal_105",
+      "kind": "decal",
+      "x": -30.5,
+      "z": 0.5,
+      "sx": 1.6,
+      "sz": 0.16,
+      "y": 0.012,
+      "h": 0.02,
+      "color": [
+        183,
+        163,
+        92
+      ],
+      "collide": false
+    },
+    {
+      "id": "decal_106",
+      "kind": "decal",
+      "x": -30.5,
+      "z": 5.0,
+      "sx": 1.6,
+      "sz": 0.16,
+      "y": 0.012,
+      "h": 0.02,
+      "color": [
+        183,
+        163,
+        92
+      ],
+      "collide": false
+    },
+    {
+      "id": "decal_107",
+      "kind": "decal",
+      "x": -30.5,
+      "z": 9.5,
+      "sx": 1.6,
+      "sz": 0.16,
+      "y": 0.012,
+      "h": 0.02,
+      "color": [
+        183,
+        163,
+        92
+      ],
+      "collide": false
+    },
+    {
+      "id": "decal_108",
+      "kind": "decal",
+      "x": -30.5,
+      "z": 19.0,
+      "sx": 1.6,
+      "sz": 0.16,
+      "y": 0.012,
+      "h": 0.02,
+      "color": [
+        183,
+        163,
+        92
+      ],
+      "collide": false
+    },
+    {
+      "id": "decal_109",
+      "kind": "decal",
+      "x": -30.5,
+      "z": 23.5,
+      "sx": 1.6,
+      "sz": 0.16,
+      "y": 0.012,
+      "h": 0.02,
+      "color": [
+        183,
+        163,
+        92
+      ],
+      "collide": false
+    },
+    {
+      "id": "decal_110",
+      "kind": "decal",
+      "x": -27.0,
+      "z": 21.5,
+      "sx": 2.0,
+      "sz": 0.15,
+      "y": 0.012,
+      "h": 0.02,
+      "color": [
+        183,
+        163,
+        92
+      ],
+      "collide": false
+    },
+    {
+      "id": "decal_111",
+      "kind": "decal",
+      "x": -23.0,
+      "z": 21.5,
+      "sx": 2.0,
+      "sz": 0.15,
+      "y": 0.012,
+      "h": 0.02,
+      "color": [
+        183,
+        163,
+        92
+      ],
+      "collide": false
+    },
+    {
+      "id": "decal_112",
+      "kind": "decal",
+      "x": -19.0,
+      "z": 21.5,
+      "sx": 2.0,
+      "sz": 0.15,
+      "y": 0.012,
+      "h": 0.02,
+      "color": [
+        183,
+        163,
+        92
+      ],
+      "collide": false
+    },
+    {
+      "id": "decal_113",
+      "kind": "decal",
+      "x": -15.0,
+      "z": 21.5,
+      "sx": 2.0,
+      "sz": 0.15,
+      "y": 0.012,
+      "h": 0.02,
+      "color": [
+        183,
+        163,
+        92
+      ],
+      "collide": false
+    },
+    {
+      "id": "puddle_114",
+      "kind": "puddle",
+      "x": 3.2,
+      "z": 6.2,
+      "sx": 3.2,
+      "sz": 1.4,
+      "y": 0.006,
+      "h": 0.012,
+      "color": [
+        36,
+        51,
+        60
+      ],
+      "collide": false
+    },
+    {
+      "id": "puddle_115",
+      "kind": "puddle",
+      "x": -7.0,
+      "z": 13.2,
+      "sx": 2.2,
+      "sz": 1.1,
+      "y": 0.006,
+      "h": 0.012,
+      "color": [
+        36,
+        51,
+        60
+      ],
+      "collide": false
+    },
+    {
+      "id": "puddle_116",
+      "kind": "puddle",
+      "x": 20.0,
+      "z": -8.0,
+      "sx": 3.4,
+      "sz": 1.5,
+      "y": 0.006,
+      "h": 0.012,
+      "color": [
+        36,
+        51,
+        60
+      ],
+      "collide": false
+    },
+    {
+      "id": "puddle_117",
+      "kind": "puddle",
+      "x": -22.0,
+      "z": 2.0,
+      "sx": 2.6,
+      "sz": 1.2,
+      "y": 0.006,
+      "h": 0.012,
+      "color": [
+        36,
+        51,
+        60
+      ],
+      "collide": false
+    },
+    {
+      "id": "puddle_118",
+      "kind": "puddle",
+      "x": 22.0,
+      "z": 31.8,
+      "sx": 2.8,
+      "sz": 1.0,
+      "y": 0.006,
+      "h": 0.012,
+      "color": [
+        36,
+        51,
+        60
+      ],
+      "collide": false
+    },
+    {
+      "id": "puddle_119",
+      "kind": "puddle",
+      "x": -12.0,
+      "z": 27.0,
+      "sx": 2.4,
+      "sz": 1.2,
+      "y": 0.006,
+      "h": 0.012,
+      "color": [
+        36,
+        51,
+        60
+      ],
+      "collide": false
+    },
+    {
+      "id": "decal_120",
+      "kind": "decal",
+      "x": -8.8,
+      "z": 21.0,
+      "sx": 1.4,
+      "sz": 0.15,
+      "y": 0.01,
+      "h": 0.03,
+      "color": [
+        217,
+        217,
+        207
+      ],
+      "collide": false
+    },
+    {
+      "id": "decal_121",
+      "kind": "decal",
+      "x": 8.0,
+      "z": 10.5,
+      "sx": 0.15,
+      "sz": 1.8,
+      "y": 0.01,
+      "h": 0.03,
+      "color": [
+        183,
+        163,
+        92
+      ],
+      "collide": false
+    },
+    {
+      "id": "decal_122",
+      "kind": "decal",
+      "x": 19.5,
+      "z": 12.3,
+      "sx": 5.0,
+      "sz": 0.1,
+      "y": 0.01,
+      "h": 0.03,
+      "color": [
+        183,
+        163,
+        92
+      ],
+      "collide": false
+    }
+  ],
+  "loot": [
+    {
+      "id": "loot_01",
+      "kind": "bandage",
+      "x": -25.6,
+      "z": -25.6,
+      "amount": 1,
+      "note": "NW apartment, north-west room"
+    },
+    {
+      "id": "loot_02",
+      "kind": "parts",
+      "x": -15.6,
+      "z": -26.8,
+      "amount": 1,
+      "note": "NW apartment, north-east room"
+    },
+    {
+      "id": "loot_03",
+      "kind": "food",
+      "x": -22.0,
+      "z": -17.0,
+      "amount": 1,
+      "note": "NW apartment, south bay"
+    },
+    {
+      "id": "loot_04",
+      "kind": "bandage",
+      "x": 15.5,
+      "z": -25.5,
+      "amount": 1,
+      "note": "Clinic, west room"
+    },
+    {
+      "id": "loot_05",
+      "kind": "food",
+      "x": 23.8,
+      "z": -19.3,
+      "amount": 1,
+      "note": "Clinic, south-east corner"
+    },
+    {
+      "id": "loot_06",
+      "kind": "parts",
+      "x": 24.6,
+      "z": -26.6,
+      "amount": 1,
+      "note": "Clinic, north-east room"
+    },
+    {
+      "id": "loot_07",
+      "kind": "parts",
+      "x": 24.0,
+      "z": 26.8,
+      "amount": 1,
+      "note": "Warehouse, behind crate"
+    },
+    {
+      "id": "loot_08",
+      "kind": "food",
+      "x": 16.2,
+      "z": 26.6,
+      "amount": 1,
+      "note": "Warehouse, south-west bay"
+    },
+    {
+      "id": "loot_09",
+      "kind": "parts",
+      "x": 19.0,
+      "z": 15.8,
+      "amount": 1,
+      "note": "Warehouse, north entrance"
+    },
+    {
+      "id": "loot_10",
+      "kind": "food",
+      "x": 3.2,
+      "z": 18.4,
+      "amount": 1,
+      "note": "South plaza, east of bus stop"
+    },
+    {
+      "id": "loot_11",
+      "kind": "bandage",
+      "x": -12.5,
+      "z": 12.5,
+      "amount": 1,
+      "note": "West alley near central fence gap"
+    },
+    {
+      "id": "loot_12",
+      "kind": "bandage",
+      "x": -30.5,
+      "z": 4.5,
+      "amount": 1,
+      "note": "Far west alley"
+    }
+  ],
+  "enemies": [
+    {
+      "id": "enemy_01",
+      "name": "Scavenger A",
+      "x": -0.5,
+      "z": -5.0,
+      "yaw": 0.0,
+      "waypoints": [
+        {
+          "x": -0.5,
+          "z": -5.0,
+          "wait": 1.5
+        },
+        {
+          "x": 2.5,
+          "z": -9.5,
+          "wait": 1.0
+        },
+        {
+          "x": -6.0,
+          "z": -9.5,
+          "wait": 1.5
+        },
+        {
+          "x": -8.6,
+          "z": -5.5,
+          "wait": 1.0
+        },
+        {
+          "x": -8.4,
+          "z": 1.0,
+          "wait": 1.0
+        },
+        {
+          "x": -5.0,
+          "z": 4.0,
+          "wait": 1.2
+        },
+        {
+          "x": 1.0,
+          "z": 5.5,
+          "wait": 1.2
+        },
+        {
+          "x": 1.0,
+          "z": 0.2,
+          "wait": 1.0
+        },
+        {
+          "x": 5.0,
+          "z": -2.5,
+          "wait": 1.0
+        },
+        {
+          "x": 3.6,
+          "z": -6.4,
+          "wait": 1.0
+        }
+      ]
+    },
+    {
+      "id": "enemy_02",
+      "name": "Scavenger B",
+      "x": 9.5,
+      "z": 18.5,
+      "yaw": 0.0,
+      "waypoints": [
+        {
+          "x": 9.5,
+          "z": 18.5,
+          "wait": 1.5
+        },
+        {
+          "x": 9.5,
+          "z": 30.0,
+          "wait": 1.2
+        },
+        {
+          "x": 4.5,
+          "z": 31.0,
+          "wait": 1.0
+        },
+        {
+          "x": -1.5,
+          "z": 30.0,
+          "wait": 1.0
+        },
+        {
+          "x": -4.0,
+          "z": 26.5,
+          "wait": 1.2
+        },
+        {
+          "x": -8.5,
+          "z": 24.5,
+          "wait": 1.0
+        },
+        {
+          "x": -8.5,
+          "z": 14.5,
+          "wait": 1.2
+        },
+        {
+          "x": -2.5,
+          "z": 13.5,
+          "wait": 1.2
+        },
+        {
+          "x": 3.5,
+          "z": 13.5,
+          "wait": 1.0
+        },
+        {
+          "x": 8.5,
+          "z": 11.0,
+          "wait": 1.0
+        }
+      ]
+    }
+  ]
+}
