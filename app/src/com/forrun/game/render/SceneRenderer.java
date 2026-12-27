@@ -24,7 +24,9 @@ import javax.microedition.khronos.opengles.GL10;
 
 /**
  * GLSurfaceView.Renderer for For Run:
- * sky clear -> static map (1 VBO) -> loot boxes (dynamic VBO) -> skinned enemies + player.
+ * sun shadow depth pass (map + characters) -> procedural sky dome -> static map (1 VBO,
+ * lit + shadowed) -> loot boxes (dynamic VBO) -> skinned enemies + player.
+ * Locomotion loop playback is speed-scaled so foot cadence follows real movement.
  *
  * Assets are loaded from AssetManager ("character.glb", "map.json"); when missing or
  * unparsable a procedural fallback character / placeholder map is used instead, so the
@@ -50,9 +52,23 @@ public final class SceneRenderer implements GLSurfaceView.Renderer {
         int seq = 0;
         boolean loop = true;
         boolean primed = false;
+        float rate = 1f;
+        float prevX, prevZ;
+        boolean hasPrevPos = false;
 
         AnimSlot(CharacterAnimator a) {
             animator = a;
+        }
+
+        /**
+         * Advances the animator, scaling locomotion playback by actual planar speed so
+         * foot cadence matches ground movement (less foot sliding) and eases rate changes.
+         */
+        void advance(float dt, float speed) {
+            float target = rateFor(clip, loop, speed);
+            float k = 1f - (float) Math.exp(-10f * dt);
+            rate += (target - rate) * k;
+            animator.update(dt * rate);
         }
 
         void sync(String wantClip, boolean wantLoop, int wantSeq, float restartFade) {
@@ -94,9 +110,12 @@ public final class SceneRenderer implements GLSurfaceView.Renderer {
     private MapRenderer mapRenderer;
     private CharacterRenderer charRenderer;
     private LootRenderer lootRenderer;
+    private ShadowMap shadowMap;
+    private SkyRenderer skyRenderer;
     private AnimSlot playerSlot;
     private AnimSlot[] enemySlots = new AnimSlot[0];
     private float[][] enemyTints = new float[0][];
+    private float[][] enemyModels = new float[0][];
     private ThirdPersonCamera camera = new ThirdPersonCamera();
 
     private int surfaceWidth = 1, surfaceHeight = 1;
@@ -177,7 +196,8 @@ public final class SceneRenderer implements GLSurfaceView.Renderer {
             uiVersionAtFrame = session.getUiVersion();
 
             if (mapRenderer == null || charRenderer == null || playerSlot == null
-                    || lootRenderer == null || mapData == null) {
+                    || lootRenderer == null || mapData == null
+                    || shadowMap == null || skyRenderer == null) {
                 GLES30.glClear(GLES30.GL_COLOR_BUFFER_BIT | GLES30.GL_DEPTH_BUFFER_BIT);
             } else {
                 drawScene(dt);
@@ -226,47 +246,102 @@ public final class SceneRenderer implements GLSurfaceView.Renderer {
 
         // --- player animation (loop clip changes by name, one-shots by sequence)
         playerSlot.sync(session.getAnimClip(), session.isAnimLoop(), session.getAnimSeq(), ONE_SHOT_FADE);
-        playerSlot.animator.update(dt);
+        playerSlot.advance(dt, session.getSpeed());
         playerSlot.animator.computeBones();
+        Mat4.composeTranslationYaw(modelMatrix, px, py, pz, pyaw);
 
         camera.update(px, py, pz, session.getCamYaw(), session.getCamPitch(), dt, mapData.colliders);
 
-        // sky + depth clear
-        GLES30.glClearColor(mapData.sky[0], mapData.sky[1], mapData.sky[2], 1f);
-        GLES30.glDepthMask(true);
-        GLES30.glClear(GLES30.GL_COLOR_BUFFER_BIT | GLES30.GL_DEPTH_BUFFER_BIT);
-        GLES30.glEnable(GLES30.GL_DEPTH_TEST);
-        GLES30.glDepthFunc(GLES30.GL_LEQUAL);
-        GLES30.glDisable(GLES30.GL_BLEND);
-
-        // static map (back-face culled, single draw call)
-        GLES30.glEnable(GLES30.GL_CULL_FACE);
-        GLES30.glCullFace(GLES30.GL_BACK);
-        GLES30.glFrontFace(GLES30.GL_CCW);
-        mapRenderer.draw(camera.viewProj, camera.pos, mapData);
-
-        // loot boxes + characters: double sided for robustness with arbitrary winding
-        GLES30.glDisable(GLES30.GL_CULL_FACE);
-        lootRenderer.draw(camera.viewProj, camera.pos, mapData, session, animTime);
-
-        // --- enemies
+        // --- enemies: animation state + transforms computed once, reused by both passes
         int enemyCount = Math.min(enemySlots.length, session.getEnemyCount());
         for (int i = 0; i < enemyCount; i++) {
             AnimSlot slot = enemySlots[i];
-            int state = session.getEnemyState(i);
+            float ex = session.getEnemyX(i), ez = session.getEnemyZ(i);
+            float enemySpeed = 0f;
+            if (slot.hasPrevPos && dt > 1e-4f) {
+                float mx = ex - slot.prevX, mz = ez - slot.prevZ;
+                float moved = (float) Math.sqrt(mx * mx + mz * mz);
+                if (moved < 1.5f) enemySpeed = moved / dt; // ignore respawn/teleport jumps
+            }
+            slot.prevX = ex;
+            slot.prevZ = ez;
+            slot.hasPrevPos = true;
             slot.sync(session.getEnemyClip(i), session.isEnemyClipLoop(i), session.getEnemyAnimSeq(i), ONE_SHOT_FADE);
-            slot.animator.update(dt);
+            slot.advance(dt, enemySpeed);
             slot.animator.computeBones();
-            Mat4.composeTranslationYaw(modelMatrix, session.getEnemyX(i), 0f, session.getEnemyZ(i),
-                    session.getEnemyYaw(i));
+            Mat4.composeTranslationYaw(enemyModels[i], ex, 0f, ez, session.getEnemyYaw(i));
+        }
+
+        final float[] lightVP = shadowMap.getLightViewProj();
+        final int shadowTex = shadowMap.getTexture();
+        final boolean shadows = shadowMap.isAvailable();
+
+        // --- sun shadow depth pass (depth-only programs, no culling)
+        if (shadows) {
+            shadowMap.begin();
+            mapRenderer.drawShadow(lightVP);
+            for (int i = 0; i < enemyCount; i++) {
+                charRenderer.drawShadow(lightVP, enemyModels[i], enemySlots[i].animator);
+            }
+            charRenderer.drawShadow(lightVP, modelMatrix, playerSlot.animator);
+            shadowMap.end(surfaceWidth, surfaceHeight);
+        }
+
+        // --- sky dome first (fills the screen), then clear depth for the world
+        GLES30.glClearColor(mapData.sky[0], mapData.sky[1], mapData.sky[2], 1f);
+        GLES30.glDepthMask(true);
+        GLES30.glClear(GLES30.GL_COLOR_BUFFER_BIT | GLES30.GL_DEPTH_BUFFER_BIT);
+        GLES30.glDisable(GLES30.GL_DEPTH_TEST);
+        GLES30.glDepthMask(false);
+        GLES30.glDisable(GLES30.GL_BLEND);
+        GLES30.glDisable(GLES30.GL_CULL_FACE);
+        skyRenderer.draw(camera.viewProj, camera.pos, mapData);
+        GLES30.glDepthMask(true);
+        GLES30.glEnable(GLES30.GL_DEPTH_TEST);
+        GLES30.glDepthFunc(GLES30.GL_LEQUAL);
+        GLES30.glClear(GLES30.GL_DEPTH_BUFFER_BIT);
+
+        // static map (back-face culled, single draw call, lit + shadowed)
+        GLES30.glEnable(GLES30.GL_CULL_FACE);
+        GLES30.glCullFace(GLES30.GL_BACK);
+        GLES30.glFrontFace(GLES30.GL_CCW);
+        mapRenderer.draw(camera.viewProj, camera.pos, mapData, lightVP, shadowTex);
+
+        // loot boxes + characters: double sided for robustness with arbitrary winding
+        GLES30.glDisable(GLES30.GL_CULL_FACE);
+        lootRenderer.draw(camera.viewProj, camera.pos, mapData, session, animTime, lightVP, shadowTex);
+
+        // --- enemies
+        for (int i = 0; i < enemyCount; i++) {
+            AnimSlot slot = enemySlots[i];
+            int state = session.getEnemyState(i);
             float[] tint = enemyTint(state, enemyTints[i]);
-            charRenderer.draw(modelMatrix, slot.animator, camera.viewProj, camera.pos, mapData, tint);
+            charRenderer.draw(enemyModels[i], slot.animator, camera.viewProj, camera.pos, mapData,
+                    tint, lightVP, shadowTex);
         }
 
         // --- player
-        Mat4.composeTranslationYaw(modelMatrix, px, py, pz, pyaw);
-        charRenderer.draw(modelMatrix, playerSlot.animator, camera.viewProj, camera.pos, mapData, playerTint);
+        charRenderer.draw(modelMatrix, playerSlot.animator, camera.viewProj, camera.pos, mapData,
+                playerTint, lightVP, shadowTex);
         GLES30.glEnable(GLES30.GL_CULL_FACE);
+    }
+
+    /**
+     * Playback multiplier for a loop clip at the given planar speed (m/s). One-shots and
+     * idle always run at 1.0; locomotion loop cadence follows speed within sane clamps.
+     */
+    static float rateFor(String clip, boolean loop, float speed) {
+        if (!loop || clip == null || speed < 0.25f) return 1f;
+        float base;
+        if ("walk".equals(clip)) base = 1.9f;
+        else if ("run".equals(clip)) base = 4.4f;
+        else if ("sprint".equals(clip)) base = 6.5f;
+        else if ("crouch_walk".equals(clip)) base = 1.3f;
+        else return 1f;
+        float r = speed / base;
+        if (r < 0.5f) r = 0.5f;
+        if (r > 1.5f) r = 1.5f;
+        return r;
     }
 
     /** Subtle per-state tint for enemies: calm grey, warm while investigating, reddish in a chase. */
@@ -342,13 +417,21 @@ public final class SceneRenderer implements GLSurfaceView.Renderer {
         int enemyCount = mapData.enemies.size();
         enemySlots = new AnimSlot[enemyCount];
         enemyTints = new float[enemyCount][];
+        enemyModels = new float[enemyCount][];
         for (int i = 0; i < enemyCount; i++) {
             enemySlots[i] = new AnimSlot(new CharacterAnimator(characterAsset));
             enemyTints[i] = new float[4];
+            enemyModels[i] = Mat4.identity();
         }
 
         if (lootRenderer == null) lootRenderer = new LootRenderer();
         lootRenderer.init(mapData);
+
+        if (shadowMap == null) shadowMap = new ShadowMap();
+        shadowMap.init(mapData);
+
+        if (skyRenderer == null) skyRenderer = new SkyRenderer();
+        skyRenderer.init();
 
         camera = new ThirdPersonCamera();
         camera.setViewport(surfaceWidth, surfaceHeight);
@@ -358,7 +441,8 @@ public final class SceneRenderer implements GLSurfaceView.Renderer {
                 + " charPrims=" + charRenderer.getPrimitiveCount()
                 + " charTris=" + charRenderer.getTriangleCount()
                 + " enemies=" + enemyCount
-                + " lootCap=" + lootRenderer.getMaxItems());
+                + " lootCap=" + lootRenderer.getMaxItems()
+                + " shadows=" + (shadowMap.isAvailable() ? ShadowMap.SIZE + "px" : "off"));
     }
 
     private CharacterAsset tryLoadCharacter() {

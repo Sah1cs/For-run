@@ -31,8 +31,8 @@ KEY_ALIAS="forrun"
 KEY_PASS="${FORRUN_KEY_PASS:-forrun-local-dev}"
 
 PKG="com.forrun.game"
-VERSION_CODE=1
-VERSION_NAME="0.1.0"
+VERSION_CODE=2
+VERSION_NAME="0.2.0"
 MIN_SDK=26
 TARGET_SDK=34
 

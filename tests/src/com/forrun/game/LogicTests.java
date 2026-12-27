@@ -5,6 +5,7 @@ import com.forrun.game.logic.GameLogic;
 import com.forrun.game.logic.MapQuery;
 import com.forrun.game.logic.NavGrid;
 import com.forrun.game.render.map.MapData;
+import com.forrun.game.render.map.MapMeshBuilder;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -92,6 +93,7 @@ public final class LogicTests {
 
     public static void main(String[] args) {
         testMapParsing();
+        testMapMeshBuilder();
         testMapQueryAndNav();
         testSessionBasics();
         testMovementAndStamina();
@@ -217,6 +219,68 @@ public final class LogicTests {
         checkEq(pv, 1, "placeholder vaultable low_wall");
         checkEq(ph.loot.size(), 0, "placeholder has no loot");
         checkEq(ph.enemies.size(), 0, "placeholder has no enemies");
+    }
+
+    // ------------------------------------------------------------------ map mesh
+
+    private static void testMapMeshBuilder() {
+        section("static map mesh (12-float layout, materials, ground AO)");
+        MapData m = realMap();
+        MapMeshBuilder.Mesh mesh = MapMeshBuilder.build(m);
+        int g = MapMeshBuilder.GROUND_CELLS;
+        int groundVerts = g * g * 6;
+        int boxCount = 0;
+        for (MapData.Box b : m.boxes) if (b.h > 0.001f) boxCount++;
+        int expectedVerts = groundVerts + boxCount * 30; // 5 faces * 6 verts
+        checkEq(mesh.vertexCount, expectedVerts, "vertex count = ground grid + 5 faces per box");
+        checkEq(mesh.data.length, mesh.vertexCount * MapMeshBuilder.FLOATS_PER_VERTEX,
+                "float array length matches 12 floats per vertex");
+
+        float extentX = m.width * 0.5f + 30f, extentZ = m.depth * 0.5f + 30f;
+        float minGroundAO = 1f, maxGroundAO = 0f;
+        float minRough = 1f, maxSpec = 0f;
+        boolean finite = true, normalsOk = true, materialsOk = true, boundsOk = true;
+        int f = MapMeshBuilder.FLOATS_PER_VERTEX;
+        for (int i = 0; i < mesh.vertexCount; i++) {
+            int o = i * f;
+            float x = mesh.data[o], y = mesh.data[o + 1], z = mesh.data[o + 2];
+            float nx = mesh.data[o + 3], ny = mesh.data[o + 4], nz = mesh.data[o + 5];
+            float rough = mesh.data[o + 9], spec = mesh.data[o + 10], ao = mesh.data[o + 11];
+            if (Float.isNaN(x) || Float.isNaN(y) || Float.isNaN(z) || Float.isInfinite(rough)) finite = false;
+            float nl = (float) Math.sqrt(nx * nx + ny * ny + nz * nz);
+            if (Math.abs(nl - 1f) > 1e-3f) normalsOk = false;
+            if (Math.abs(x) > extentX + 0.01f || Math.abs(z) > extentZ + 0.01f || y < -0.001f) boundsOk = false;
+            if (rough < 0f || rough > 1f || spec < 0f || spec > 1f || ao <= 0f || ao > 1f) materialsOk = false;
+            if (i < groundVerts) {
+                if (ao < minGroundAO) minGroundAO = ao;
+                if (ao > maxGroundAO) maxGroundAO = ao;
+                if (Math.abs(y) > 1e-5f) boundsOk = false;
+            } else {
+                if (rough < minRough) minRough = rough;
+                if (spec > maxSpec) maxSpec = spec;
+            }
+        }
+        check(finite, "all mesh floats finite");
+        check(normalsOk, "normals unit length");
+        check(materialsOk, "materials and AO in valid ranges");
+        check(boundsOk, "mesh stays inside ground extent, ground at y=0, no negative heights");
+        check(minGroundAO < 0.95f, "ground contact AO darkens near boxes (min=" + minGroundAO + ")");
+        check(minGroundAO >= 0.5f, "ground AO clamped at 0.5");
+        check(maxGroundAO > 0.985f, "open ground keeps full AO (max=" + maxGroundAO + ")");
+        check(maxSpec > 0.85f, "some box faces use glossy material (max spec=" + maxSpec + ")");
+
+        checkEq(MapMeshBuilder.materialFor("puddle", 0.1f, 0f)[0], 0.05f, "puddle roughness");
+        checkEq(MapMeshBuilder.materialFor("puddle", 0.1f, 0f)[1], 1.0f, "puddle specular");
+        float[] glass = MapMeshBuilder.materialFor("trim", 0.02f, 1.4f);
+        check(glass[0] <= 0.15f && glass[1] >= 0.85f, "dark elevated trim = window glass");
+        checkEq(MapMeshBuilder.materialFor("detail", 0.02f, 1.4f)[0], 0.12f, "dark elevated detail = window glass");
+        float[] lowTrim = MapMeshBuilder.materialFor("trim", 0.02f, 0.2f);
+        checkClose(lowTrim[0], 0.62f, 1e-4f, "low dark trim stays matte trim");
+        checkEq(MapMeshBuilder.materialFor("detail", 0.5f, 1.4f)[0], 0.80f, "bright elevated detail is not glass");
+        checkEq(MapMeshBuilder.materialFor("container", 0.3f, 0f)[0], 0.38f, "container material");
+        checkEq(MapMeshBuilder.materialFor("bus", 0.3f, 0f)[0], 0.38f, "bus material");
+        checkEq(MapMeshBuilder.materialFor("wall", 0.3f, 0f)[0], 0.84f, "wall material");
+        checkEq(MapMeshBuilder.materialFor("unknown", 0.3f, 0f)[0], 0.80f, "default material");
     }
 
     // ------------------------------------------------------------------ queries / nav

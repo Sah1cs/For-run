@@ -2,7 +2,7 @@
 
 Pure-Java gameplay layer (`com.forrun.game.logic.*`), wrapped for Android by
 `com.forrun.game.GameSession`. No `android.*` imports in `logic/` or `GameSession`, so the whole
-simulation runs on a desktop JVM — that is how it is tested (`tools/run_tests.sh`, 665 checks).
+simulation runs on a desktop JVM — that is how it is tested (`tools/run_tests.sh`, 685 checks).
 
 Files:
 
@@ -191,7 +191,7 @@ placeholder), MapQuery/NavGrid (real map, fence gap route, 0 blocked segments), 
 lifecycle, movement/animation/stamina, collision (fence, perimeter, walls), vault (real map +
 facing/free-landing rules), all 12 loot pickups + items, stealth cycle (crouch range, occlusion,
 full patrol→investigate→chase→search), combat/death/respawn, shove + hearing, real-map patrol
-sanity. **Result: 665 checks, 0 failed.**
+sanity. **Result: 685 checks, 0 failed.**
 
 The tests caught and we fixed: inverted vault facing normal, vault landing on the wrong side,
 `refreshPrompt` always preferring "перелезть" when no vault candidate existed, missing prompt

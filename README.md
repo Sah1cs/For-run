@@ -18,12 +18,13 @@
 - **Смерть без финала:** при нуле здоровья — экран «Ты потерял сознание…», затем респаун на старте; инвентарь и собранные припасы сохраняются, враги возвращаются на маршруты.
 - **Управление:** левая половина экрана — виртуальный джойстик; правая — обзор свайпом; кнопки **БЕГ** (удерживать), **ПРИСЕД** (переключатель), **ДЕЙСТВИЕ** (контекст: перелезть / подобрать / использовать предмет), **ТОЛЧОК**.
 - **HUD:** здоровье, выносливость, обнаружение, инвентарь, подсказки действия, всплывающие сообщения, FPS.
+- **Графика:** небо с закатным градиентом и диском солнца, тени от солнца (карта 2048², PCF), GGX-блик и материалы (лужи, стекло, металл, ткань), контактное затенение у земли, дымка с рассеянием к солнцу, ACES-тонмаппинг. Скорость шага/бега/спринта в анимации подстраивается под реальную скорость персонажа.
 
 ## Скачать и установить
 
-- **Готовый APK:** [ForRun.apk (v0.1.0)](https://github.com/Sah1cs/For-run/releases/latest/download/ForRun.apk) — ~0,5 МБ, подписан локальным ключом.
+- **Готовый APK:** [ForRun.apk (v0.2.0)](https://github.com/Sah1cs/For-run/releases/latest/download/ForRun.apk) — ~0,5 МБ, подписан локальным ключом.
 - Установить на телефон с Android 8.0+ (включить установку из неизвестных источников). Нужен OpenGL ES 3.0.
-- SHA-256 файла `v0.1.0`: `402ad38deafa2ba7d67e1491f439dd88bc1ea53472feefcdf4b15e3c58f7b822`
+- SHA-256 файла `v0.2.0`: `d6ba4bc973850e36c46374dd29ac2fa4f278a76bef3b71529edb89c5b215b824`
 - Собрать самому: `bash tools/build_apk.sh` → `dist/ForRun.apk`.
 
 ## Структура
@@ -34,7 +35,7 @@ app/                 Android-проект (Java + GLES 3.0)
     MainActivity, GameView, HudView, GameSession
     logic/           чистая Java-логика: GameConfig, MapQuery, NavGrid, GameLogic
     render/          SceneRenderer, LootRenderer, CharacterRenderer, MapRenderer,
-                     ThirdPersonCamera, Shaders, glb/, anim/, map/, math/
+                     ShadowMap, SkyRenderer, ThirdPersonCamera, Shaders, glb/, anim/, map/, math/
   res/, AndroidManifest.xml
 assets/              character.glb (11 анимаций), map.json, source/*.blend
 tests/               JVM-тесты логики (LogicTests.java)
@@ -49,7 +50,7 @@ dist/                ForRun.apk (результат сборки, в git не в
 Нужны: JDK 17, Android SDK (`android-34/android.jar`, build-tools с `aapt2`/`zipalign`/`apksigner`), R8 (`r8.jar`), `org.json` (`json.jar`).
 
 ```bash
-bash tools/run_tests.sh     # JVM-тесты логики: 665 проверок
+bash tools/run_tests.sh     # JVM-тесты логики и построения меша: 685 проверок
 bash tools/build_apk.sh     # сборка, подпись и статическая проверка APK
 ```
 
@@ -75,5 +76,6 @@ python3 tools/level/build_map.py
 ## Ограничения
 
 - Нет звука, меню и экрана победы — этап 1 задуман как бесконечное выживание с респауном.
-- Проверка выполнена на JVM-тестах и статически (`javac`, D8, `apksigner`, `aapt2`); запуск на реальном устройстве — на усмотрение игрока.
+- Проверка выполнена на JVM-тестах и статически (`javac`, D8, `glslangValidator`, `apksigner`, `aapt2`); запуск на реальном устройстве — на усмотрение игрока.
+- Анимации — собственные процедурные клипы (риг и ключи в Blender), без заимствованных ассетов; Epic GASP не используется.
 - APK подписан локальным debug-ключом (не для публикации в сторах).

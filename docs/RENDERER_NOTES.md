@@ -14,18 +14,20 @@ the death fade come from the session. Pure-Java classes (`logic/*`, `render/math
 |---|---|
 | `MainActivity.java` | Fullscreen immersive landscape activity; `FrameLayout[ GameView, HudView ]`; wires HUD listener → session; `keepScreenOn`. |
 | `GameView.java` | `GLSurfaceView`, ES 3.0 context (`setEGLContextClientVersion(3)`, RGBA8888/D16, preserve context on pause); forwards the renderer's `FrameListener` → `hud.updateFromSession(...)`. |
-| `SceneRenderer.java` | `GLSurfaceView.Renderer`: loads assets, per-frame `session.update → player anim sync → camera → map → loot → enemies → player`; FPS meter + UI-version change trigger for the HUD; error containment. |
-| `render/Shaders.java` | GLSL ES 3.00 sources: map VS, skinned char VS, shared lit+fog FS. |
+| `SceneRenderer.java` | `GLSurfaceView.Renderer`: loads assets, per-frame `session.update → player anim sync (speed-scaled) → camera → enemy anims/transforms → sun shadow depth pass → sky dome → map → loot → enemies → player`; FPS meter + UI-version change trigger for the HUD; error containment. |
+| `render/Shaders.java` | GLSL ES 3.00 sources: depth-only FS, map VS, skinned char VS, shared lit/GGX/shadow/fog/ACES FS, sky VS/FS. |
 | `render/ShaderUtil.java` | compile/link with info-log errors (throws on failure). |
-| `render/MapRenderer.java` | One VBO (interleaved pos3/normal3/rgb3) + one `glDrawArrays` for the whole map. |
-| `render/CharacterRenderer.java` | Per-primitive VBO/EBO (interleaved pos3/normal3/rgba4/joints4/weights4 = 18 floats), `uBones[24]` uniform upload, `glDrawElements`; picks 16-bit or 32-bit indices; one instance shared by the player and all enemies. |
-| `render/LootRenderer.java` | Dynamic VBO: two lit boxes per uncollected loot item (body + accent), bobbing/spinning, one `glDrawArrays` with the map shader. |
+| `render/ShadowMap.java` | 2048² depth-only FBO (`GL_DEPTH_COMPONENT24`), fixed orthographic sun matrix covering the map, `begin()/end()` pass helpers, completeness check with log warning. |
+| `render/SkyRenderer.java` | Fullscreen sky triangle (3-vertex NDC VBO): zenith→horizon gradient, warm sun glow/disc, ACES + gamma to match fog. |
+| `render/MapRenderer.java` | One VBO (interleaved pos3/normal3/color3/material3 = 12 floats) + one `glDrawArrays` for the whole map; lit program and depth-only program (`drawShadow`) sharing the VBO. |
+| `render/CharacterRenderer.java` | Per-primitive VBO/EBO (interleaved pos3/normal3/rgba4/joints4/weights4 = 18 floats), `uBones[24]` uniform upload, `glDrawElements`; picks 16-bit or 32-bit indices; per-primitive material (roughness/specular from GLB material name); lit program + depth-only shadow program; one instance shared by the player and all enemies. |
+| `render/LootRenderer.java` | Dynamic VBO: two lit boxes per uncollected loot item (body + accent, 12 floats/vertex with material), bobbing/spinning, one `glDrawArrays` with the lit map shader; loot is not drawn into the shadow map. |
 | `render/ThirdPersonCamera.java` | Orbit camera, smooth boom collision against `MapData.colliders`. |
 | `render/FallbackCharacter.java` | Procedural 10-bone blocky character + 11 contract clips, used when no usable `character.glb`. |
 | `render/glb/GlbParser.java`, `CharacterAsset.java` | Binary glTF 2.0 → runtime asset. |
 | `render/anim/CharacterAnimator.java` | Clip playback, crossfade, bone matrix computation. |
-| `render/map/MapData.java`, `MapMeshBuilder.java` | `map.json` model (boxes/atmosphere/spawn/loot/enemies) + static mesh builder. |
-| `render/math/Mat4.java`, `Quat.java` | Column-major 4×4 and quaternion helpers. |
+| `render/map/MapData.java`, `MapMeshBuilder.java` | `map.json` model (boxes/atmosphere/spawn/loot/enemies) + static mesh builder (12 floats/vertex, materials, ground contact AO). |
+| `render/math/Mat4.java`, `Quat.java` | Column-major 4×4 and quaternion helpers (`ortho` added for the sun shadow projection). |
 | `HudView.java` | Canvas overlay: joystick, look zone, 4 buttons, bars, prompt, toast, inventory, FPS, death/respawn fade. |
 | `GameSession.java` | Thread-safe facade over `GameLogic` (see §8 and `docs/LOGIC_API.md`). |
 | `logic/GameConfig.java`, `MapQuery.java`, `NavGrid.java`, `GameLogic.java` | Pure-Java gameplay simulation + tests (`docs/LOGIC_API.md`). |
@@ -39,15 +41,35 @@ the death fade come from the session. Pure-Java classes (`logic/*`, `render/math
 - **Color pipeline**: all albedo/light/fog colors are linear RGB. GLB `baseColorFactor` is
   already linear and is used as-is; `MapData` converts every parsed sRGB hex (ground, boxes,
   fog, sun, ambient, synthetic walls, placeholder) with `srgbToLinear` (`c^2.2`). The only
-  display-sRGB color is `MapData.sky`, passed straight to `glClearColor`. The fragment shader
-  lights in linear space and encodes with `pow(col, 1/2.2)` as the last step.
-- Lighting: `light = ambient * (0.55 + 0.45 * hemi) + sunColor * max(dot(n, sunDir), 0) * 0.90`
-  where `hemi = n.y*0.5 + 0.5`; `col = albedo * light`; fog:
-  `f = clamp(1 - exp(-dist * fogDensity * 1.25), 0, 1)`, `col = mix(col, fogColor, f)`;
-  then gamma encode.
+  display-sRGB color is `MapData.sky`, passed straight to `glClearColor`; `SkyRenderer`
+  converts it to linear (`sky^2.2 * 1.12`) for the sky zenith gradient. Output is linear →
+  ACES → gamma 2.2.
+- **Lit fragment shader (`FRAGMENT_FS`, shared by map/loot/characters)**: inputs are linear
+  albedo `vColor` and material `vMat = (roughness, specular, ao)`.
+  - Shadow: 3×3 PCF `shadowFactor` in light NDC (`uvz = p*0.5+0.5`), out-of-frustum → 1,
+    `bias = 0.0007 + 0.0018*(1-ndl)`, vertex shader normal-offset (0.05 m map/loot, 0.035 m
+    characters) before `uLightVP`.
+  - Ambient: hemisphere `mix(uAmbient*(0.30,0.28,0.25), uAmbient, n.y*0.5+0.5) * ao * 1.15`.
+  - Sun diffuse: `uSunColor * ndl * 0.92 * shadow`.
+  - Specular: GGX D + Smith-Schlick G + Schlick F (F0 0.04), `spec = min(D*G*F/(4*ndl*ndv), 12)`,
+    `uSunColor * spec * specK * ndl * shadow`.
+  - Environment: `envSpec = uAmbient * (0.04 + 0.50*fres) * specK * (1 - rough*0.75) * 0.65 * ao`.
+  - Fog: `haze = 0.78 + 0.42*exp(-max(y,0)*0.35)`,
+    `fog = clamp(1 - exp(-dist*fogDensity*1.35*haze), 0, 1)`,
+    `fogCol = fogColor + sunColor*pow(dot(vdir,L),6)*0.22`, `col = mix(col, fogCol, fog)`.
+  - Tone map: `col *= 1.10; ACES(2.51x²+0.03x / 2.43x²+0.59x+0.14); pow(1/2.2)`.
+- **Shadow map**: `ShadowMap` 2048² depth texture/FBO (`GL_DEPTH_COMPONENT24`, nearest, clamp),
+  ortho light matrix `r = max(w,d)/2 + 14 = 49`, eye = map centre `(0,1,0) + sunDir*80`,
+  near 20, far 140; depth program (`MAP_VS`/`CHAR_VS` + empty `DEPTH_FS`) renders map and all
+  characters each frame; `glDrawBuffers([GL_NONE])` + `glReadBuffer(GL_NONE)`, depth cleared to 1.
+  If the FBO is incomplete, shadows are skipped and the cleared texture keeps everything lit.
+- **Sky**: `SkyRenderer` draws one fullscreen triangle (VBO `(-1,-1),(3,-1),(-1,3)` in NDC) before the
+  world: gradient horizon→zenith, sun glow `pow(sd,5)*0.16 + pow(sd,42)*0.42 +
+  smoothstep(0.99970,0.99990,sd)*5` masked by `smoothstep(-0.03,0.05,dir.y)`, darker below the
+  horizon; same ACES + gamma as the lit shader.
 - Map mesh: triangles are CCW seen from outside (stored normal = geometric normal), drawn with
-  `GL_CULL_FACE`/back culling. Character is drawn **double-sided** (cull disabled) so arbitrary
-  GLB winding is safe.
+  `GL_CULL_FACE`/back culling. Character and loot are drawn **double-sided** (cull disabled)
+  so arbitrary GLB winding is safe. The shadow pass also disables culling.
 - Character local space: feet at y=0, height ≈1.8, faces +Z. Model matrix =
   `composeTranslationYaw(playerX, 0, playerZ, playerYaw)`.
 
@@ -59,15 +81,24 @@ the death fade come from the session. Pure-Java classes (`logic/*`, `render/math
 - Player animation: an `AnimSlot` (animator + clip/loop/seq bookkeeping) syncs
   `session.getAnimClip()` / `isAnimLoop()` / `getAnimSeq()`. Loop clips switch by name with
   `DEFAULT_FADE` (0.15 s); one-shots restart from 0 with `ONE_SHOT_FADE` (0.08 s) whenever
-  `getAnimSeq()` changes (so repeated vault/shove/hurt restart correctly). Then
-  `update(dt); computeBones();`.
+  `getAnimSeq()` changes (so repeated vault/shove/hurt restart correctly). `advance(dt, speed)`
+  scales playback: `rateFor(clip, loop, speed)`: one-shots/idle → 1, locomotion loops →
+  `clamp(speed/base, 0.5, 1.5)` with bases walk 1.9, run 4.4, sprint 6.5, crouch_walk 1.3 m/s,
+  and `speed < 0.25` → 1; rate eases with `k = 1 - exp(-10*dt)`, then
+  `animator.update(dt*rate); computeBones();`.
 - `camera.update(px, py, pz, camYaw, camPitch, dt, mapData.colliders)`.
-- Clear (sky color, depth) → map (cull face on) → loot boxes + enemies + player (cull face
-  off, double-sided). `onDrawFrame` wraps the scene in try/catch (logs once) so a draw error
-  never kills the GL loop.
+- Enemy transforms + animation are computed before any draw and reused by both passes.
+- **Shadow pass** (only if `shadowMap.isAvailable()`): `shadowMap.begin()` →
+  `mapRenderer.drawShadow(lightVP)` → `charRenderer.drawShadow` for enemies → player →
+  `shadowMap.end(surfaceWidth, surfaceHeight)`.
+- Main pass: `glClearColor(sky)` + clear color/depth → sky dome (depth test off, depth mask
+  off, cull off, then depth mask on + clear depth) → map (cull face on, lit + shadow) → loot
+  boxes + enemies + player (cull face off, double-sided, lit + shadow).
+  `onDrawFrame` wraps the scene in try/catch (logs once) so a draw error never kills the GL loop.
 - **Enemies** (one `AnimSlot` + `CharacterAnimator` per `mapData.enemies[i]`, created after
   the character asset is final): pos `(enemyX, 0, enemyZ)`, yaw `enemyYaw`, clips from
-  `getEnemyClip(i)` / `isEnemyClipLoop(i)` / `getEnemyAnimSeq(i)` (same sync rules). Tint by
+  `getEnemyClip(i)` / `isEnemyClipLoop(i)` / `getEnemyAnimSeq(i)` (same sync rules; `advance`
+  speed is `moved/dt` from the previous frame position, deltas > 1.5 m ignored as teleports). Tint by
   state: PATROL {0.62, 0.58, 0.60}, INVESTIGATE {0.74, 0.60, 0.52}, SEARCH {0.68, 0.56, 0.56},
   CHASE {0.90, 0.50, 0.42} (rgba 1).
 - **Loot**: `LootRenderer` draws every item with `!isLootCollected(i)` at `(x, 0.17 + bob, z)`,
@@ -78,8 +109,9 @@ the death fade come from the session. Pure-Java classes (`logic/*`, `render/math
   prompt/toast/inventory/health/fade changes); `GameView` forwards it to
   `HudView.updateFromSession(session, fps)`.
 - `onSurfaceCreated` (also after EGL context loss): CPU assets (`mapData`, `characterAsset`)
-  are parsed once and kept; GL objects (`MapRenderer`, `CharacterRenderer`, `LootRenderer`)
-  are rebuilt; player + enemy animators and a new `ThirdPersonCamera` are created. On any
+  are parsed once and kept; GL objects (`MapRenderer`, `CharacterRenderer`, `LootRenderer`,
+  `ShadowMap`, `SkyRenderer`) are rebuilt; player + enemy animators, enemy model matrices
+  and a new `ThirdPersonCamera` are created. The setup log reports `shadows=2048px|off`. On any
   runtime error during scene setup the exception propagates (surface is recreated by Android);
   a failed `character.glb` GL init downgrades to the fallback character (animators are built
   after this so every instance uses the final asset).
@@ -169,10 +201,19 @@ Accepted `map.json` keys (all optional; see `docs/CONTRACT.md`):
   a full-length colliding box within 3 m of the boundary; then builds `colliders`.
 - `MapData.placeholder()` is the built-in 70×70 debug block (17 boxes incl. perimeter).
 - All colors linear except `sky`; `sunDir` normalized.
-- `MapMeshBuilder.build(map)`: ground = 16×16 quads (faded noise brightness, slightly darker
-  inside the playable area, extending 30 m past the bounds), plus 5 faces per box (no bottom).
-  Output: interleaved floats `pos3, normal3, rgb3` (9 floats/vertex), CCW outward.
-  Vertex count = `16*16*6 + boxes*30` (fixture 70×70 + 8 boxes = 1776).
+- `MapMeshBuilder.build(map)`: output is interleaved **12 floats/vertex**
+  `pos3, normal3, color3, material3 (roughness, specular, ao)`, CCW outward.
+  - Ground: `GROUND_CELLS`² = 48×48 quads extending 30 m past the bounds; per-corner
+    deterministic brightness noise (`0.94 ± 0.05`, slightly darker inside the playable area),
+    ground roughness 0.86 / specular 0.22, and contact AO from nearby low boxes (radius
+    `CONTACT_RADIUS = 2.4` m, strength `min(0.46, 0.10 + 0.13*h)`, `f²` falloff, clamped 0.5).
+  - Boxes: 5 faces each (no bottom), AO bottom 0.68 when grounded at y<0.05 (not decal/puddle),
+    AO top 1.0, material from `materialFor(kind, luma, y)`:
+    puddle {0.05, 1.0}; container/bus {0.38, 0.72}; dark elevated (`luma<0.045`, y≥0.7)
+    trim/detail = window glass {0.12, 0.90}; fence {0.50, 0.55}; trim {0.62, 0.40};
+    detail {0.80, 0.28}; vault {0.74, 0.30}; cover {0.76, 0.30}; wall {0.84, 0.25};
+    decal {0.70, 0.35}; default {0.80, 0.30}.
+  - Vertex count = `48*48*6 + boxes*30`; fixture 70×70 with 212 boxes = 20 184 vertices.
 
 ## 7. ThirdPersonCamera
 
@@ -253,7 +294,7 @@ landscape, anchored to the view size (`onSizeChanged`):
 6. `zip -j` `classes.dex` into the APK, `zipalign -f 4`, sign with `apksigner`
    (`--v4-signing-enabled false`) using `keystore/forrun.jks` (alias `forrun`, local-dev
    password `forrun-local-dev`, override with `FORRUN_KEY_PASS`).
-7. Verifies: `apksigner verify`, badging (`com.forrun.game`, 0.1.0, minSdk 26, targetSdk 34,
+7. Verifies: `apksigner verify`, badging (`com.forrun.game`, 0.2.0 / code 2, minSdk 26, targetSdk 34,
    `uses-gl-es: '0x30000'`, no permissions), `resources.arsc` stored, no `lib/`, logs saved to
    `build/apk/`. Output: `dist/ForRun.apk` (debug-signed, not for release).
 
@@ -288,27 +329,51 @@ badging greps pass.
 
 Integration verification (gameplay layer + real assets):
 
-- `bash tools/run_tests.sh` → **665 checks, 0 failed** (15 sections; see `docs/LOGIC_API.md`).
+- `bash tools/run_tests.sh` → **685 checks, 0 failed** (see `docs/LOGIC_API.md`), including the
+  new `static map mesh` section (vertex/float counts, unit normals, material/AO ranges, ground
+  contact AO min/max, glass/material mapping for puddle/trim/detail/container/bus/wall/default).
   The suite caught and we fixed: inverted vault facing normal, vault landing on the wrong
   side, `refreshPrompt` preferring "перелезть" whenever no vault candidate existed, missing
   prompt refresh in `debugSetHealth`, and a Javadoc `*/` in `GameSession` that broke javac.
-- `bash tools/build_apk.sh` → exit 0, `dist/ForRun.apk` = 512 956 bytes with
+- Shaders: all 6 GLSL ES 3.00 sources (`DEPTH_FS`, `MAP_VS`, `CHAR_VS`, `FRAGMENT_FS`,
+  `SKY_VS`, `SKY_FS`) extracted from `Shaders.java` and validated with `glslangValidator`
+  (glslang-tools 15.1.0): each compiles, and all 5 program pairs link
+  (`MAP_VS/FRAGMENT_FS`, `CHAR_VS/FRAGMENT_FS`, `MAP_VS/DEPTH_FS`, `CHAR_VS/DEPTH_FS`,
+  `SKY_VS/SKY_FS`).
+- `bash tools/build_apk.sh` → exit 0, `dist/ForRun.apk` = 521 148 bytes (v0.2.0 / code 2, SHA-256
+  `d6ba4bc973850e36c46374dd29ac2fa4f278a76bef3b71529edb89c5b215b824`) with
   `assets/character.glb` (1 334 080 B, 11 clips) and `assets/map.json` (57 459 B) packaged;
-  v2+v3 signatures verified; badging `com.forrun.game` 0.1.0, minSdk 26, targetSdk 34,
+  v2+v3 signatures verified; badging `com.forrun.game`, minSdk 26, targetSdk 34,
   `uses-gl-es: '0x30000'`, no permissions; `resources.arsc` stored, no `lib/`.
-- `javac --release 8` (android.jar 34) + D8 compiled the full app including `LootRenderer`,
-  the rewritten `SceneRenderer` and the updated `HudView` without warnings/errors.
-- Not verified: actual rendering/HUD appearance and touch play on a device (no screen/GPU in
-  this environment).
+- `javac --release 8` (android.jar 34) + D8 compiled the full app including the rewritten
+  `SceneRenderer`, `MapRenderer`, `CharacterRenderer`, `LootRenderer`, `Shaders`,
+  `MapMeshBuilder` and the new `ShadowMap`/`SkyRenderer` without warnings/errors.
+- Animation assets: rebuilt with the improved clips (`assets/character.glb` 1 334 080 B),
+  `validate_anim_glb.py` OK, control frames + `anim_sheet_*` regenerated and inspected.
+- Not verified: actual rendering/lighting/shadow appearance and touch play on a device (no
+  screen/GPU in this environment); GLES runtime behaviour of the shadow FBO, sky triangle and
+  sampler precision was not executed, only statically validated + reviewed.
 
 ## 12. Known gaps / notes
 
 - The APK now ships the real `assets/character.glb` (11 clips) and `assets/map.json` (212
   boxes, 12 loot items, 2 patrols); the fallback character and placeholder map remain as a
   safety net if an asset is missing or fails to parse.
-- Character drawing is double-sided, has no shadows/textures/morph targets and supports at most
+- Character drawing is double-sided, has no textures/morph targets and supports at most
   4 skin influences per vertex; normals go through `mat3(uModel) * mat3(skin)` without inverse-
   transpose (fine for the rigid model transform; non-uniform scale is not compensated).
+- Lighting is one directional sun + hemisphere ambient with GGX specular and a single static
+  2048² shadow map (orthographic, fixed coverage of the 70×70 map + apron at ~5 cm/texel);
+  loot items receive shadows but do not cast them, and there are no point/spot lights or
+  screen-space effects.
+- Materials are per-vertex constants (no textures/PBR maps): map/loot roughness+specular come
+  from `MapMeshBuilder.materialFor` / loot item type, character materials from GLB material
+  names (`CharacterRenderer.materialFor`: skin .62/.35, eye .12/.95, metal .35/.80, boots
+  .55/.45, jacket .78/.28, jacket_trim .65/.38, scarf .90/.15, hair .60/.35, pants .86/.20,
+  pack .76/.28, dark .84/.22, default .78/.28).
+- `tools/run_tests.sh` skips Android-dependent renderer classes (including `ShadowMap` and
+  `SkyRenderer`, which import `GLES30`/`Log`) — their verification is `javac` + `glslangValidator`
+  + review only.
 - The player and enemies all share one `CharacterRenderer` (same GPU meshes); enemies differ
   only by transform, animator state and tint. There is no enemy name/health bar and no attack
   hit flash beyond the `hurt` clip / tint.
@@ -319,5 +384,7 @@ Integration verification (gameplay layer + real assets):
 - No audio, no menus, no final win/lose condition (the stage-1 design): the only "end" state is
   being knocked out → fade → respawn at the start with inventory/loot kept.
 - No Android device/emulator run was possible in this environment: GL correctness is verified
-  by JVM math/skinning/winding tests and the logic by 665 JVM checks; shader compilation and
-  the new loot/enemy/HUD code were verified only by `javac` (android.jar) + D8 + code review.
+  by JVM math/skinning/winding/material tests, the logic by 685 JVM checks, and GLSL syntax +
+  interface linking by `glslangValidator`; runtime GLES behaviour (shadow FBO completeness,
+  sky triangle depth state, texture sampling, driver-specific precision) and the loot/enemy/HUD
+  visual result were verified only statically (`javac` + D8 + review).

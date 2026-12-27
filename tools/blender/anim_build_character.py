@@ -117,20 +117,21 @@ def idle_pose(u):
     s2 = sin(th - 0.4)
     s3 = sin(th - 0.7)
     p = clone(STAND)
-    p['hips'] = (2.0 + 0.4 * s, 0.8 * s, 1.2 * s)
-    p['spine'] = (3.0 - 0.5 * s, -0.9 * s, -0.9 * s)
-    p['chest'] = (2.0 - 1.6 * s, 0.4 * s, -0.5 * s)
-    p['neck'] = (-2.0 + 0.7 * s, 2.0 * sin(th - 0.2), 0.5 * s3)
-    p['head'] = (-2.0 + 0.9 * s, 6.0 * sin(th), 1.5 * s2)
-    p['pack'] = (1.2 * s3, 0, 0.8 * s2)
+    # relaxed contrapposto: slow weight shift, chest breathing, arms hanging close to the body
+    p['hips'] = (2.2 + 0.5 * s, 0.9 * s, 1.8 * s)
+    p['spine'] = (3.0 - 0.5 * s, -1.0 * s, -1.3 * s)
+    p['chest'] = (2.0 - 1.6 * s, 0.4 * s, -0.8 * s)
+    p['neck'] = (-2.0 + 0.7 * s, 2.0 * sin(th - 0.2), 0.6 * s3)
+    p['head'] = (-2.0 + 0.9 * s, 8.0 * sin(th), 1.7 * s2)
+    p['pack'] = (1.2 * s3, 0, 1.0 * s2)
     p['shoulder.L'] = (0.6 * s, 0, 0.8 * s)
     p['shoulder.R'] = (0.6 * s, 0, -0.8 * s)
-    p['upper_arm.L'] = (4.0 + 1.5 * s2, 0, -31.0 - 1.2 * s)
-    p['upper_arm.R'] = (4.0 + 1.5 * s2, 0, 31.0 + 1.2 * s)
-    p['lower_arm.L'] = (14.0 + 2.2 * s3, 0, 0)
-    p['lower_arm.R'] = (14.0 + 2.2 * s3, 0, 0)
-    p['hand.L'] = (2.0 + 1.0 * s3, 0, 0)
-    p['hand.R'] = (2.0 - 1.0 * s3, 0, 0)
+    p['upper_arm.L'] = (4.0 + 1.5 * s2, 0, -34.0 - 1.4 * s)
+    p['upper_arm.R'] = (4.0 + 1.5 * s2, 0, 34.0 + 1.4 * s)
+    p['lower_arm.L'] = (17.0 + 2.4 * s3, 0, 0)
+    p['lower_arm.R'] = (17.0 + 2.4 * s3, 0, 0)
+    p['hand.L'] = (3.0 + 1.2 * s3, 0, 0)
+    p['hand.R'] = (3.0 - 1.2 * s3, 0, 0)
     dy = -0.022 + 0.007 * s
     return p, dy
 
@@ -146,10 +147,10 @@ def crouch_base():
     p['neck'] = (-6, 0, 0)
     p['head'] = (-20, 0, 0)
     p['pack'] = (0, 0, 0)
-    p['upper_arm.L'] = (30, 0, -28)
-    p['upper_arm.R'] = (30, 0, 28)
-    p['lower_arm.L'] = (62, 0, 0)
-    p['lower_arm.R'] = (62, 0, 0)
+    p['upper_arm.L'] = (32, 0, -30)
+    p['upper_arm.R'] = (32, 0, 30)
+    p['lower_arm.L'] = (64, 0, 0)
+    p['lower_arm.R'] = (64, 0, 0)
     p['hand.L'] = (5, 0, 0)
     p['hand.R'] = (5, 0, 0)
     p['thigh.L'] = (58, 0, 2)
@@ -176,10 +177,10 @@ def crouch_idle_pose(u):
     p['neck'] = (-6 + 0.5 * s, 1.8 * sin(th - 0.2), 0.4 * s3)
     p['head'] = (-20 + 0.7 * s, 5.0 * sin(th), 0.9 * s2)
     p['pack'] = (1.0 * s3, 0, 0.6 * s2)
-    p['upper_arm.L'] = (30 + 1.2 * s2, 0, -28 - 1.0 * s)
-    p['upper_arm.R'] = (30 + 1.2 * s2, 0, 28 + 1.0 * s)
-    p['lower_arm.L'] = (62 + 1.8 * s3, 0, 0)
-    p['lower_arm.R'] = (62 + 1.8 * s3, 0, 0)
+    p['upper_arm.L'] = (32 + 1.2 * s2, 0, -30 - 1.0 * s)
+    p['upper_arm.R'] = (32 + 1.2 * s2, 0, 30 + 1.0 * s)
+    p['lower_arm.L'] = (64 + 1.8 * s3, 0, 0)
+    p['lower_arm.R'] = (64 + 1.8 * s3, 0, 0)
     dy = -0.39 + 0.006 * s
     return p, dy
 
@@ -210,10 +211,10 @@ def crouch_walk_pose(u):
     p['pack'] = (2.2 * cos(2 * th - 0.5), 0, 1.0 * s)
     p['shoulder.L'] = (-1.4 * s, 0, 0)
     p['shoulder.R'] = (1.4 * s, 0, 0)
-    p['upper_arm.L'] = (28 - 11 * s, 0, -28)
-    p['upper_arm.R'] = (28 + 11 * s, 0, 28)
-    p['lower_arm.L'] = (62 - 5 * s, 0, 0)
-    p['lower_arm.R'] = (62 + 5 * s, 0, 0)
+    p['upper_arm.L'] = (30 - 11 * s, 0, -30)
+    p['upper_arm.R'] = (30 + 11 * s, 0, 30)
+    p['lower_arm.L'] = (64 - 5 * s, 0, 0)
+    p['lower_arm.R'] = (64 + 5 * s, 0, 0)
     p['hand.L'] = (5 - 2 * s, 0, 0)
     p['hand.R'] = (5 + 2 * s, 0, 0)
     dy = -0.39 + 0.010 * c2
@@ -223,7 +224,7 @@ def crouch_walk_pose(u):
 def locomotion_pose(u, A_t, K0, K1, footF, footBase, footComp, armAmp, armBase, armZ,
                     elbowBase, elbowMod, spineX, chestX, hipX, headX, twistSpine,
                     twistChest, hipsBase, bob, hipRoll, packAmp, kneeShift=-0.35,
-                    thighBase=0.0, armLag=0.0, headLeanExtra=0.0):
+                    thighBase=0.0, armLag=0.0, headLeanExtra=0.0, toeOff=0.25):
     th = 2 * pi * u
     s = sin(th)
     p = clone(STAND)
@@ -233,7 +234,10 @@ def locomotion_pose(u, A_t, K0, K1, footF, footBase, footComp, armAmp, armBase, 
         K = K0 + K1 * flex
         p['thigh.' + side] = (thigh, 0, 2 * sign)
         p['shin.' + side] = (-K, 0, 0)
-        p['foot.' + side] = (footBase - footF * sign * s + footComp * (K - K0), 0, 0)
+        # heel strike on the leading leg, extra toe-down push-off on the trailing leg
+        back = max(0.0, -sign * s)
+        p['foot.' + side] = (footBase - footF * sign * s + footComp * (K - K0)
+                             + footF * toeOff * back * back, 0, 0)
     # arms opposite to legs (left leg forward -> left arm back)
     armL = armBase - armAmp * sin(th - armLag)
     armR = armBase + armAmp * sin(th - armLag)
@@ -260,26 +264,29 @@ def locomotion_pose(u, A_t, K0, K1, footF, footBase, footComp, armAmp, armBase, 
 
 def walk_pose(u):
     return locomotion_pose(
-        u, A_t=24.0, K0=5.0, K1=48.0, footF=11.0, footBase=1.0, footComp=0.30,
-        armAmp=18.0, armBase=5.0, armZ=31.0, elbowBase=19.0, elbowMod=9.0,
+        u, A_t=24.0, K0=5.0, K1=48.0, footF=12.0, footBase=1.0, footComp=0.30,
+        armAmp=20.0, armBase=4.0, armZ=30.0, elbowBase=17.0, elbowMod=10.0,
         spineX=4.5, chestX=2.0, hipX=2.5, headX=1.0, twistSpine=6.0, twistChest=3.0,
-        hipsBase=-0.040, bob=0.016, hipRoll=2.6, packAmp=2.6, thighBase=2.0)
+        hipsBase=-0.040, bob=0.016, hipRoll=2.8, packAmp=2.8, thighBase=2.0,
+        armLag=0.08, toeOff=0.22)
 
 
 def run_pose(u):
     return locomotion_pose(
         u, A_t=42.0, K0=10.0, K1=72.0, footF=17.0, footBase=-1.0, footComp=0.28,
-        armAmp=42.0, armBase=5.0, armZ=36.0, elbowBase=80.0, elbowMod=13.0,
-        spineX=10.0, chestX=5.0, hipX=5.0, headX=4.0, twistSpine=10.0, twistChest=5.0,
-        hipsBase=-0.070, bob=0.030, hipRoll=3.8, packAmp=5.0, thighBase=4.0)
+        armAmp=46.0, armBase=5.0, armZ=29.0, elbowBase=82.0, elbowMod=15.0,
+        spineX=9.0, chestX=4.5, hipX=5.0, headX=4.0, twistSpine=10.0, twistChest=5.0,
+        hipsBase=-0.070, bob=0.030, hipRoll=3.8, packAmp=5.2, thighBase=4.0,
+        armLag=0.12, toeOff=0.30)
 
 
 def sprint_pose(u):
     return locomotion_pose(
         u, A_t=55.0, K0=14.0, K1=94.0, footF=22.0, footBase=-2.0, footComp=0.27,
-        armAmp=55.0, armBase=5.0, armZ=39.0, elbowBase=93.0, elbowMod=9.0,
-        spineX=16.0, chestX=8.0, hipX=7.0, headX=6.0, twistSpine=13.0, twistChest=6.5,
-        hipsBase=-0.095, bob=0.036, hipRoll=4.5, packAmp=7.0, thighBase=6.0)
+        armAmp=60.0, armBase=5.0, armZ=30.0, elbowBase=96.0, elbowMod=10.0,
+        spineX=18.0, chestX=9.0, hipX=8.0, headX=6.0, twistSpine=14.0, twistChest=7.0,
+        hipsBase=-0.100, bob=0.040, hipRoll=4.5, packAmp=8.0, thighBase=7.0,
+        armLag=0.16, toeOff=0.34)
 
 
 # ---------------------------------------------------------------------------
@@ -367,10 +374,10 @@ def build_vault_keys():
     p0['chest'] = (6, 2, 0)
     p0['neck'] = (-8, 0, 0)
     p0['head'] = (-4, -2, 0)
-    p0['upper_arm.L'] = (-22, 0, -35)
-    p0['upper_arm.R'] = (30, 0, 35)
-    p0['lower_arm.L'] = (70, 0, 0)
-    p0['lower_arm.R'] = (88, 0, 0)
+    p0['upper_arm.L'] = (-24, 0, -31)
+    p0['upper_arm.R'] = (32, 0, 31)
+    p0['lower_arm.L'] = (78, 0, 0)
+    p0['lower_arm.R'] = (86, 0, 0)
     p0['thigh.L'] = (35, 0, 0)
     p0['shin.L'] = (-35, 0, 0)
     p0['foot.L'] = (5, 0, 0)
@@ -386,12 +393,12 @@ def build_vault_keys():
     p1['chest'] = (12, 1, 0)
     p1['neck'] = (-12, 0, 0)
     p1['head'] = (-10, 0, 0)
-    p1['upper_arm.L'] = (76, 0, -24)
-    p1['upper_arm.R'] = (76, 0, 24)
-    p1['lower_arm.L'] = (14, 0, 0)
-    p1['lower_arm.R'] = (14, 0, 0)
-    p1['hand.L'] = (-8, 0, 0)
-    p1['hand.R'] = (-8, 0, 0)
+    p1['upper_arm.L'] = (68, 0, -17)
+    p1['upper_arm.R'] = (68, 0, 17)
+    p1['lower_arm.L'] = (20, 0, 0)
+    p1['lower_arm.R'] = (20, 0, 0)
+    p1['hand.L'] = (-26, 0, 0)
+    p1['hand.R'] = (-26, 0, 0)
     p1['thigh.L'] = (48, 0, 2)
     p1['shin.L'] = (-72, 0, 0)
     p1['foot.L'] = (22, 0, 0)
@@ -402,87 +409,119 @@ def build_vault_keys():
 
     # 0.28 push up, knees come up over the obstacle
     p2 = clone(STAND)
-    p2['hips'] = (28, 0, 8)
-    p2['spine'] = (34, 4, 8)
-    p2['chest'] = (16, 2, 4)
-    p2['neck'] = (-14, 0, -4)
-    p2['head'] = (-16, 0, -6)
-    p2['upper_arm.L'] = (58, 0, -26)
-    p2['upper_arm.R'] = (58, 0, 26)
-    p2['lower_arm.L'] = (10, 0, 0)
-    p2['lower_arm.R'] = (10, 0, 0)
-    p2['hand.L'] = (-6, 0, 0)
-    p2['hand.R'] = (-6, 0, 0)
-    p2['thigh.L'] = (96, 0, 10)
-    p2['shin.L'] = (-110, 0, 0)
-    p2['foot.L'] = (16, 0, 0)
-    p2['thigh.R'] = (82, 0, -4)
-    p2['shin.R'] = (-104, 0, 0)
-    p2['foot.R'] = (14, 0, 0)
-    p2['pack'] = (8, 0, 4)
+    p2['hips'] = (24, 0, 4)
+    p2['spine'] = (22, 3, 4)
+    p2['chest'] = (10, 1, 2)
+    p2['neck'] = (-12, 0, -2)
+    p2['head'] = (-14, 0, -3)
+    p2['upper_arm.L'] = (52, 0, -18)
+    p2['upper_arm.R'] = (52, 0, 18)
+    p2['lower_arm.L'] = (14, 0, 0)
+    p2['lower_arm.R'] = (14, 0, 0)
+    p2['hand.L'] = (-18, 0, 0)
+    p2['hand.R'] = (-18, 0, 0)
+    p2['thigh.L'] = (88, 0, 6)
+    p2['shin.L'] = (-98, 0, 0)
+    p2['foot.L'] = (14, 0, 0)
+    p2['thigh.R'] = (68, 0, -4)
+    p2['shin.R'] = (-102, 0, 0)
+    p2['foot.R'] = (16, 0, 0)
+    p2['pack'] = (7, 0, 2)
 
     # 0.45 apex, legs swung to the side, hands leave the obstacle
     p3 = clone(STAND)
-    p3['hips'] = (34, 0, 16)
-    p3['spine'] = (38, 6, 14)
-    p3['chest'] = (18, 3, 8)
-    p3['neck'] = (-16, -2, -6)
-    p3['head'] = (-18, -3, -8)
-    p3['upper_arm.L'] = (18, 0, -34)
-    p3['upper_arm.R'] = (24, 0, 34)
-    p3['lower_arm.L'] = (22, 0, 0)
-    p3['lower_arm.R'] = (24, 0, 0)
-    p3['hand.L'] = (-2, 0, 0)
-    p3['hand.R'] = (-2, 0, 0)
-    p3['thigh.L'] = (104, 0, 18)
-    p3['shin.L'] = (-118, 0, 0)
-    p3['foot.L'] = (12, 0, 0)
-    p3['thigh.R'] = (86, 0, -10)
-    p3['shin.R'] = (-106, 0, 0)
-    p3['foot.R'] = (10, 0, 0)
-    p3['pack'] = (4, 0, 5)
+    p3['hips'] = (18, 0, 10)
+    p3['spine'] = (16, 4, 8)
+    p3['chest'] = (8, 2, 4)
+    p3['neck'] = (-10, -2, -4)
+    p3['head'] = (-11, -3, -5)
+    p3['upper_arm.L'] = (-8, 0, -32)
+    p3['upper_arm.R'] = (-4, 0, 32)
+    p3['lower_arm.L'] = (26, 0, 0)
+    p3['lower_arm.R'] = (28, 0, 0)
+    p3['hand.L'] = (4, 0, 0)
+    p3['hand.R'] = (4, 0, 0)
+    p3['thigh.L'] = (96, 0, 12)
+    p3['shin.L'] = (-112, 0, 0)
+    p3['foot.L'] = (10, 0, 0)
+    p3['thigh.R'] = (72, 0, -6)
+    p3['shin.R'] = (-100, 0, 0)
+    p3['foot.R'] = (12, 0, 0)
+    p3['pack'] = (3, 0, 4)
+
+    # 0.50 brief hold over the obstacle: knees stay tucked while the body passes
+    p3h = clone(p3)
+    p3h['hips'] = (20, 0, 11)
+    p3h['spine'] = (17, 4, 8)
+    p3h['chest'] = (8, 2, 4)
+    p3h['thigh.L'] = (98, 0, 12)
+    p3h['shin.L'] = (-116, 0, 0)
+    p3h['thigh.R'] = (78, 0, -6)
+    p3h['shin.R'] = (-108, 0, 0)
+    p3h['pack'] = (1, 0, 4)
 
     # 0.62 descend, legs reach forward for landing
     p4 = clone(STAND)
-    p4['hips'] = (18, 0, 6)
-    p4['spine'] = (24, 2, 4)
-    p4['chest'] = (10, 1, 2)
-    p4['neck'] = (-10, 0, -2)
-    p4['head'] = (-10, 0, -2)
-    p4['upper_arm.L'] = (-12, 0, -36)
-    p4['upper_arm.R'] = (-8, 0, 36)
+    p4['hips'] = (14, 0, 4)
+    p4['spine'] = (14, 2, 2)
+    p4['chest'] = (6, 1, 1)
+    p4['neck'] = (-8, 0, -1)
+    p4['head'] = (-8, 0, -1)
+    p4['upper_arm.L'] = (-18, 0, -37)
+    p4['upper_arm.R'] = (-14, 0, 37)
     p4['lower_arm.L'] = (32, 0, 0)
     p4['lower_arm.R'] = (34, 0, 0)
-    p4['hand.L'] = (2, 0, 0)
-    p4['hand.R'] = (2, 0, 0)
-    p4['thigh.L'] = (62, 0, 5)
-    p4['shin.L'] = (-60, 0, 0)
-    p4['foot.L'] = (-8, 0, 0)
-    p4['thigh.R'] = (46, 0, -2)
-    p4['shin.R'] = (-68, 0, 0)
-    p4['foot.R'] = (-6, 0, 0)
-    p4['pack'] = (-2, 0, 2)
+    p4['hand.L'] = (4, 0, 0)
+    p4['hand.R'] = (4, 0, 0)
+    p4['thigh.L'] = (48, 0, 4)
+    p4['shin.L'] = (-46, 0, 0)
+    p4['foot.L'] = (-10, 0, 0)
+    p4['thigh.R'] = (32, 0, -2)
+    p4['shin.R'] = (-54, 0, 0)
+    p4['foot.R'] = (-8, 0, 0)
+    p4['pack'] = (-2, 0, 1)
 
     # 0.78 landing absorb
     p5 = clone(STAND)
     p5['hips'] = (14, 0, 0)
-    p5['spine'] = (26, 0, 0)
-    p5['chest'] = (10, 0, 0)
+    p5['spine'] = (24, 0, 0)
+    p5['chest'] = (9, 0, 0)
     p5['neck'] = (-12, 0, 0)
     p5['head'] = (-10, 0, 0)
-    p5['upper_arm.L'] = (26, 0, -38)
-    p5['upper_arm.R'] = (26, 0, 38)
-    p5['lower_arm.L'] = (44, 0, 0)
-    p5['lower_arm.R'] = (44, 0, 0)
+    p5['upper_arm.L'] = (30, 0, -35)
+    p5['upper_arm.R'] = (30, 0, 35)
+    p5['lower_arm.L'] = (54, 0, 0)
+    p5['lower_arm.R'] = (54, 0, 0)
     p5['hand.L'] = (4, 0, 0)
     p5['hand.R'] = (4, 0, 0)
-    p5['thigh.L'] = (52, 0, 2)
-    p5['shin.L'] = (-86, 0, 0)
-    p5['foot.L'] = (24, 0, 0)
-    p5['thigh.R'] = (46, 0, -2)
-    p5['shin.R'] = (-80, 0, 0)
-    p5['foot.R'] = (22, 0, 0)
-    p5['pack'] = (5, 0, 0)
+    p5['thigh.L'] = (56, 0, 2)
+    p5['shin.L'] = (-94, 0, 0)
+    p5['foot.L'] = (27, 0, 0)
+    p5['thigh.R'] = (48, 0, -2)
+    p5['shin.R'] = (-86, 0, 0)
+    p5['foot.R'] = (24, 0, 0)
+    p5['pack'] = (7, 0, 0)
+
+    # 0.84 halfway up out of the landing crouch (keeps feet above ground between keys)
+    p5b = clone(STAND)
+    p5b['hips'] = (10, 0, 0)
+    p5b['spine'] = (16, 0, 0)
+    p5b['chest'] = (6, 0, 0)
+    p5b['neck'] = (-8, 0, 0)
+    p5b['head'] = (-7, 0, 0)
+    p5b['upper_arm.L'] = (20, 0, -34)
+    p5b['upper_arm.R'] = (20, 0, 34)
+    p5b['lower_arm.L'] = (38, 0, 0)
+    p5b['lower_arm.R'] = (38, 0, 0)
+    p5b['hand.L'] = (3, 0, 0)
+    p5b['hand.R'] = (3, 0, 0)
+    p5b['thigh.L'] = (36, 0, 1)
+    p5b['shin.L'] = (-56, 0, 0)
+    p5b['foot.L'] = (18, 0, 0)
+    p5b['thigh.R'] = (30, 0, -1)
+    p5b['shin.R'] = (-50, 0, 0)
+    p5b['foot.R'] = (15, 0, 0)
+    p5b['pack'] = (3, 0, 0)
 
     # 0.90 recover to standing
     p6 = clone(IDLE0)
@@ -504,11 +543,13 @@ def build_vault_keys():
 
     return [
         key(0.00, p0, grounded_dy(p0, -0.050)),
-        key(0.10, p1, grounded_dy(p1, -0.090)),
-        key(0.28, p2, 0.580),
-        key(0.45, p3, 0.920),
-        key(0.62, p4, 0.740),
-        key(0.78, p5, grounded_dy(p5, -0.080)),
+        key(0.10, p1, grounded_dy(p1, -0.100)),
+        key(0.26, p2, 0.300),
+        key(0.42, p3, 0.930),
+        key(0.50, p3h, 0.930),
+        key(0.62, p4, 0.480),
+        key(0.78, p5, grounded_dy(p5, -0.085)),
+        key(0.84, p5b, grounded_dy(p5b, -0.065)),
         key(0.90, p6, grounded_dy(p6, -0.045)),
     ]
 
@@ -664,71 +705,77 @@ def build_hurt_keys():
 def build_shove_keys():
     p0 = idle_key(0.0)
 
-    p1 = clone(STAND)  # cock the right arm, drop the stance
-    p1['hips'] = (6, 0, -6)
-    p1['spine'] = (8, -16, -4)
-    p1['chest'] = (4, -8, -2)
-    p1['neck'] = (-4, 10, 0)
-    p1['head'] = (-2, 12, 0)
-    p1['upper_arm.R'] = (48, 0, 24)
-    p1['lower_arm.R'] = (100, 0, 0)
-    p1['hand.R'] = (-4, 0, 0)
-    p1['upper_arm.L'] = (32, 0, -26)
-    p1['lower_arm.L'] = (78, 0, 0)
-    p1['hand.L'] = (4, 0, 0)
+    p1 = clone(STAND)  # coil both arms in, stagger the stance
+    p1['hips'] = (4, 0, -3)
+    p1['spine'] = (-4, -6, -2)
+    p1['chest'] = (-2, -3, -1)
+    p1['neck'] = (2, 4, 0)
+    p1['head'] = (-2, 5, 0)
+    p1['shoulder.L'] = (-2, 0, 0)
+    p1['shoulder.R'] = (-2, 0, 0)
+    p1['upper_arm.R'] = (34, 0, 26)
+    p1['lower_arm.R'] = (98, 0, 0)
+    p1['hand.R'] = (-6, 0, 0)
+    p1['upper_arm.L'] = (34, 0, -26)
+    p1['lower_arm.L'] = (98, 0, 0)
+    p1['hand.L'] = (-6, 0, 0)
     p1['thigh.L'] = (22, 0, 2)
-    p1['thigh.R'] = (-8, 0, -2)
-    p1['shin.L'] = (-30, 0, 0)
-    p1['shin.R'] = (-34, 0, 0)
+    p1['thigh.R'] = (-10, 0, -2)
+    p1['shin.L'] = (-28, 0, 0)
+    p1['shin.R'] = (-24, 0, 0)
     p1['foot.L'] = (10, 0, 0)
-    p1['foot.R'] = (14, 0, 0)
-    p1['pack'] = (4, 0, -2)
+    p1['foot.R'] = (12, 0, 0)
+    p1['pack'] = (-3, 0, -2)
 
-    p2 = clone(STAND)  # explosive forward shove with the right palm
-    p2['hips'] = (12, 0, 6)
-    p2['spine'] = (18, 16, 4)
-    p2['chest'] = (9, 9, 2)
-    p2['neck'] = (-8, -8, 0)
-    p2['head'] = (-4, -10, 0)
-    p2['shoulder.R'] = (10, 0, 0)
-    p2['upper_arm.R'] = (84, 0, 10)
+    p2 = clone(STAND)  # explosive two-handed shove
+    p2['hips'] = (12, 0, 3)
+    p2['spine'] = (16, 0, 0)
+    p2['chest'] = (8, 0, 0)
+    p2['neck'] = (-10, 0, 0)
+    p2['head'] = (-4, 0, 0)
+    p2['shoulder.L'] = (8, 0, 0)
+    p2['shoulder.R'] = (8, 0, 0)
+    p2['upper_arm.R'] = (82, 0, 14)
     p2['lower_arm.R'] = (8, 0, 0)
-    p2['hand.R'] = (-10, 0, 0)
-    p2['upper_arm.L'] = (32, 0, -24)
-    p2['lower_arm.L'] = (86, 0, 0)
-    p2['hand.L'] = (4, 0, 0)
-    p2['thigh.L'] = (34, 0, 2)
-    p2['thigh.R'] = (-16, 0, -2)
-    p2['shin.L'] = (-28, 0, 0)
-    p2['shin.R'] = (-26, 0, 0)
-    p2['foot.L'] = (6, 0, 0)
-    p2['foot.R'] = (14, 0, 0)
-    p2['pack'] = (8, 0, 2)
+    p2['hand.R'] = (-12, 0, 0)
+    p2['upper_arm.L'] = (82, 0, -14)
+    p2['lower_arm.L'] = (8, 0, 0)
+    p2['hand.L'] = (-12, 0, 0)
+    p2['thigh.L'] = (38, 0, 2)
+    p2['thigh.R'] = (-24, 0, -2)
+    p2['shin.L'] = (-32, 0, 0)
+    p2['shin.R'] = (-16, 0, 0)
+    p2['foot.L'] = (8, 0, 0)
+    p2['foot.R'] = (16, 0, 0)
+    p2['pack'] = (8, 0, 1)
 
-    p3 = clone(STAND)  # follow through
-    p3['hips'] = (10, 0, 3)
-    p3['spine'] = (14, 9, 2)
-    p3['chest'] = (7, 5, 1)
-    p3['neck'] = (-6, -5, 0)
-    p3['head'] = (-3, -6, 0)
-    p3['upper_arm.R'] = (66, 0, 16)
-    p3['lower_arm.R'] = (30, 0, 0)
+    p3 = clone(STAND)  # follow through, arms relax
+    p3['hips'] = (9, 0, 1)
+    p3['spine'] = (11, 0, 0)
+    p3['chest'] = (5, 0, 0)
+    p3['neck'] = (-6, 0, 0)
+    p3['head'] = (-3, 0, 0)
+    p3['shoulder.L'] = (4, 0, 0)
+    p3['shoulder.R'] = (4, 0, 0)
+    p3['upper_arm.R'] = (64, 0, 18)
+    p3['lower_arm.R'] = (28, 0, 0)
     p3['hand.R'] = (-4, 0, 0)
-    p3['upper_arm.L'] = (26, 0, -26)
-    p3['lower_arm.L'] = (64, 0, 0)
-    p3['thigh.L'] = (24, 0, 2)
-    p3['thigh.R'] = (-6, 0, -2)
+    p3['upper_arm.L'] = (64, 0, -18)
+    p3['lower_arm.L'] = (28, 0, 0)
+    p3['hand.L'] = (-4, 0, 0)
+    p3['thigh.L'] = (26, 0, 2)
+    p3['thigh.R'] = (-10, 0, -2)
     p3['shin.L'] = (-24, 0, 0)
-    p3['shin.R'] = (-22, 0, 0)
+    p3['shin.R'] = (-18, 0, 0)
     p3['foot.L'] = (8, 0, 0)
     p3['foot.R'] = (10, 0, 0)
-    p3['pack'] = (5, 0, 1)
+    p3['pack'] = (4, 0, 1)
 
     return [
         p0,
-        key(0.12, p1, -0.070),
-        key(0.26, p2, -0.095),
-        key(0.42, p3, -0.070),
+        key(0.12, p1, -0.060),
+        key(0.26, p2, -0.090),
+        key(0.42, p3, -0.060),
         idle_key(0.60),
     ]
 

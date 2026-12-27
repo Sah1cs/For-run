@@ -16,7 +16,7 @@ fi
 
 # Pure classes: everything except Android UI/GL renderer sources.
 find app/src tests/src -name '*.java' \
-    | grep -v -E '/(render/(CharacterRenderer|FallbackCharacter|LootRenderer|MapRenderer|SceneRenderer|ShaderUtil|Shaders|ThirdPersonCamera)|GameView|HudView|MainActivity)\.java$' \
+    | grep -v -E '/(render/(CharacterRenderer|FallbackCharacter|LootRenderer|MapRenderer|SceneRenderer|ShaderUtil|Shaders|ThirdPersonCamera|ShadowMap|SkyRenderer)|GameView|HudView|MainActivity)\.java$' \
     | sort > "$OUT/sources.txt"
 
 echo "Compiling $(wc -l < "$OUT/sources.txt" | tr -d ' ') files..."

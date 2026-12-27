@@ -119,6 +119,18 @@ public final class Mat4 {
         out[14] = (2f * far * near) / (near - far);
     }
 
+    /** Standard orthographic projection (maps near to z=-1 and far to z=+1 in NDC). */
+    public static void ortho(float[] out, float left, float right, float bottom, float top,
+                             float near, float far) {
+        setIdentity(out);
+        out[0] = 2f / (right - left);
+        out[5] = 2f / (top - bottom);
+        out[10] = -2f / (far - near);
+        out[12] = -(right + left) / (right - left);
+        out[13] = -(top + bottom) / (top - bottom);
+        out[14] = -(far + near) / (far - near);
+    }
+
     public static void lookAt(float[] out, float[] eye, float[] target, float[] up) {
         float fx = target[0] - eye[0], fy = target[1] - eye[1], fz = target[2] - eye[2];
         float fl = (float) Math.sqrt(fx * fx + fy * fy + fz * fz);
